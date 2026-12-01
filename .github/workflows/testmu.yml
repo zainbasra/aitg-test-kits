@@ -1,0 +1,16 @@
+# TestMu AI (LambdaTest) run of the AITG cloud-grid suite. Keys come from repo secrets (added by the owner).
+name: cloud-grid on TestMu AI
+on: workflow_dispatch
+jobs:
+  testmu:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: cloud-grid } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install
+      - run: npx playwright test -c playwright.lt.config.ts
+        env:
+          LT_USERNAME: ${{ secrets.LT_USERNAME }}
+          LT_ACCESS_KEY: ${{ secrets.LT_ACCESS_KEY }}
