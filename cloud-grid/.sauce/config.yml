@@ -26,7 +26,8 @@ suites:
       browserName: firefox
       project: firefox
   - name: webkit-macos
-    platformName: "macOS 14"
+    platformName: "macOS 15"
+    armRequired: true
     testMatch: [".*\\.spec\\.ts"]
     params:
       browserName: webkit
