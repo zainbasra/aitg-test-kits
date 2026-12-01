@@ -1,0 +1,4 @@
+# Do not upload local packages: Sauce brings its own Playwright (avoids "two versions of @playwright/test").
+node_modules/
+test-results/
+playwright-report/
