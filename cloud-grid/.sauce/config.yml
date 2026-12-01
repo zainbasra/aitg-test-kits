@@ -1,0 +1,36 @@
+# Sauce Labs run of the AITG cloud-grid suite (BrowserStack-alternatives test, Dec 2026).
+# One run per browser to stay inside the 60 free trial minutes.
+apiVersion: v1alpha
+kind: playwright
+sauce:
+  region: us-west-1
+  concurrency: 1
+  metadata:
+    build: aitg-cloud-grid
+    tags: [aitg]
+rootDir: ./
+playwright:
+  version: package.json
+  configFile: playwright.config.ts
+npm:
+  dependencies:
+    - "@playwright/test"
+suites:
+  - name: chromium-windows
+    platformName: "Windows 11"
+    testMatch: [".*\\.spec\\.ts"]
+    params:
+      browserName: chromium
+      project: chromium
+  - name: firefox-windows
+    platformName: "Windows 11"
+    testMatch: [".*\\.spec\\.ts"]
+    params:
+      browserName: firefox
+      project: firefox
+  - name: webkit-macos
+    platformName: "macOS 13"
+    testMatch: [".*\\.spec\\.ts"]
+    params:
+      browserName: webkit
+      project: webkit
