@@ -1,5 +1,5 @@
 # Sauce Labs run of the AITG cloud-grid suite (BrowserStack-alternatives test, Dec 2026).
-# One run per browser to stay inside the 60 free trial minutes.
+# One run per browser to stay inside the 60 free trial minutes. Sauce provides Playwright itself.
 apiVersion: v1alpha
 kind: playwright
 sauce:
@@ -12,9 +12,6 @@ rootDir: ./
 playwright:
   version: package.json
   configFile: playwright.config.ts
-npm:
-  dependencies:
-    - "@playwright/test"
 suites:
   - name: chromium-windows
     platformName: "Windows 11"
