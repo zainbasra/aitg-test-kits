@@ -29,7 +29,7 @@
 
   // ---------- test switches (URL wins, then saved) ----------
   var params = new URLSearchParams(location.search);
-  var SW_KEYS = ['delay', 'look', 'rename', 'flaky', 'shift'];
+  var SW_KEYS = ['delay', 'look', 'rename', 'flaky', 'shift', 'idonly'];
   var sw = get('switches', {});
   SW_KEYS.forEach(function (k) { if (params.has(k)) sw[k] = params.get(k); });
   set('switches', sw);
@@ -50,9 +50,10 @@
   function addLabel() { return on('rename') ? 'Add to basket' : 'Add to cart'; }
   function addAttrs(id) {
     // rename switch changes text AND id/test id, like a real refactor
-    return on('rename')
-      ? 'id="basket-add-' + id + '" data-testid="basket-add"'
-      : 'id="add-to-cart-' + id + '" data-testid="add-to-cart"';
+    if (on('rename')) return 'id="basket-add-' + id + '" data-testid="basket-add"';
+    // idonly switch: id and data-testid change, the visible text stays "Add to cart" (locator-only refactor)
+    if (on('idonly')) return 'id="cart-btn-' + id + '" data-testid="cart-btn"';
+    return 'id="add-to-cart-' + id + '" data-testid="add-to-cart"';
   }
 
   function toast(msg) {
@@ -274,6 +275,7 @@
       delay: 'Slow loading: products and buttons appear after 1.5 s instead of 0.3 s.',
       look: 'Visual change: price turns near-white, cards lose rounded corners, Add to cart turns green.',
       rename: 'Refactor: "Add to cart" becomes "Add to basket", and its id and data-testid change.',
+      idonly: 'Locator-only refactor: "Add to cart" keeps its text, but its id and data-testid change.',
       flaky: 'Flaky: random load time from 0 to 3 s on every page.',
       shift: 'Layout shift: a promo banner appears late and pushes the products down.'
     };
