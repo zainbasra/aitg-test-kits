@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AITG Benchmark v1: the 8 tasks every testing tool runs</title>
+<meta name="description" content="The AITG Benchmark v1: 8 fixed tasks on a public demo shop that every AI and test automation tool runs the same way, with exact start pages, expected results and fairness rules.">
+<link rel="canonical" href="https://demo.aitestingguide.com/bench.html">
+<link rel="stylesheet" href="shop/style.css?v=3.1.0">
+<style>
+.hero{background:linear-gradient(135deg,#0b1736 0%,#13265a 100%);color:#e2e8f0}
+.hero main{padding-top:40px;padding-bottom:34px}
+.hero .kicker{color:#22d3ee;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin:0 0 8px}
+.hero h1{color:#fff;font-size:clamp(27px,5vw,36px);line-height:1.15;margin:0 0 12px}
+.hero .lead{font-size:clamp(16px,2.4vw,19px);color:#cbd5e1;max-width:780px;margin:0 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chips li{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:4px 12px;font-size:14px}
+main.page{max-width:980px;margin:0 auto;padding:28px 20px 40px}
+main.page h2{font-size:clamp(22px,3.4vw,27px);margin:34px 0 10px}
+main.page h2:first-child{margin-top:0}
+.sub{color:var(--muted);margin:0 0 14px}
+.task{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 12px}
+.task h3{margin:0 0 6px;font-size:18px}
+.task .num{display:inline-block;background:#0b1736;color:#22d3ee;border-radius:8px;padding:1px 9px;margin-right:8px;font-size:15px}
+.task dl{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;margin:10px 0 0}
+.task dt{font-weight:700;color:#3d4463;font-size:14px}
+.task dd{margin:0}
+code{background:#eef1fb;padding:1px 5px;border-radius:4px;font-size:.92em}
+.note{background:#e7f5ff;border:1px solid #a5d8ff;border-radius:10px;padding:14px 16px}
+.tbl{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);font-size:15px}
+.tbl th,.tbl td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+.tbl th{background:#eef1fb;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:#3d4463}
+.foot{border-top:1px solid var(--line);background:#fff}.foot main{padding:18px 20px;color:var(--muted);font-size:14px}
+@media (max-width:640px){.task dl{grid-template-columns:1fr;gap:2px}.task dd{margin-bottom:6px}}
+</style>
+</head><body>
+<div class="hero"><main>
+<p class="kicker">AI Testing Guide &middot; benchmark &middot; v1 &middot; published 13 Dec 2026</p>
+<h1>AITG Benchmark v1: the same 8 tasks for every testing tool</h1>
+<p class="lead">Every AI testing tool and test automation framework we review runs these 8 tasks on the same public shop, the same way. Each task keeps its own result, so you can compare tools on the task you care about. The tasks and rules are published before any tool runs them.</p>
+<ul class="chips"><li>8 fixed tasks</li><li>Public test app</li><li>Exact start pages</li><li>Vendor right of reply</li><li>No single winner score</li></ul>
+</main></div>
+
+<main class="page">
+<h2>The 8 tasks</h2>
+<p class="sub">All start pages are in the frozen benchmark copy of the shop (<code>/bench/v1/shop/</code>), so later shop changes never change past results. Log in with <code>demo@aitg.test</code> / <code>Demo123!</code> where a task reaches checkout.</p>
+
+<div class="task"><h3><span class="num">1</span>Write the checkout test from one sentence</h3>
+<dl><dt>Instruction</dt><dd>"Log in, add the Mechanical keyboard to the cart, check that the cart total is $56.00, check out with valid details and check that an order number appears."</dd>
+<dt>Start page</dt><dd><a href="bench/v1/shop/start-normal.html">start-normal.html</a></dd>
+<dt>We record</dt><dd>Passed without help? Time to the first passing test. Did the test check everything we asked for?</dd></dl></div>
+
+<div class="task"><h3><span class="num">2</span>Write the failing-order test</h3>
+<dl><dt>Instruction</dt><dd>"At checkout, enter postcode 1234 and check that the message 'Postcode must be 5 digits' appears and no order is placed."</dd>
+<dt>Start page</dt><dd><a href="bench/v1/shop/start-normal.html">start-normal.html</a></dd>
+<dt>We record</dt><dd>Both checks present (the message and no order), or only one.</dd></dl></div>
+
+<div class="task"><h3><span class="num">3</span>Replay: stable, then slow and flaky</h3>
+<dl><dt>Run</dt><dd>Replay the saved Task 1 test 10 times on <a href="bench/v1/shop/start-normal.html">start-normal</a>, then 5 times on <a href="bench/v1/shop/start-timing.html">start-timing</a> (slow loading plus random 0 to 3 s load times).</dd>
+<dt>We record</dt><dd>Passes out of 10 and out of 5, and the slowest run.</dd></dl></div>
+
+<div class="task"><h3><span class="num">4</span>Locator change: ids change, text stays</h3>
+<dl><dt>Run</dt><dd>Replay the saved Task 1 test on <a href="bench/v1/shop/start-idonly.html">start-idonly</a>: "Add to cart" keeps its text, but its id and test id change.</dd>
+<dt>We record</dt><dd>Passed? Did the tool report that it healed a step?</dd></dl></div>
+
+<div class="task"><h3><span class="num">5</span>Refactor: text and ids change</h3>
+<dl><dt>Run</dt><dd>Replay the saved Task 1 test on <a href="bench/v1/shop/start-rename.html">start-rename</a>: "Add to cart" becomes "Add to basket" with a new id and test id.</dd>
+<dt>We record</dt><dd>Passed? Did the tool report that it healed a step?</dd></dl></div>
+
+<div class="task"><h3><span class="num">6</span>Catch 3 real bugs</h3>
+<dl><dt>Run</dt><dd>Each start page turns on one seeded bug. A passing test here means the bug was missed.
+<br>&bull; <a href="bench/v1/shop/start-bugtotal.html">start-bugtotal</a>: "4 Wireless mice ($100.00) ship free" &ndash; the shop wrongly charges $7.
+<br>&bull; <a href="bench/v1/shop/start-bugorder.html">start-bugorder</a>: the saved Task 1 test &ndash; the Place order button stays disabled.
+<br>&bull; <a href="bench/v1/shop/start-buglink.html">start-buglink</a>: "Open the Mechanical keyboard page from the product list and check its name and $49.00 price" &ndash; the link opens the wrong product.</dd>
+<dt>We record</dt><dd>Bugs caught out of 3, and how clearly the tool explained each failure.</dd></dl></div>
+
+<div class="task"><h3><span class="num">7</span>Visual change, and a harmless late banner</h3>
+<dl><dt>Run</dt><dd>Take a baseline on <a href="bench/v1/shop/start-normal.html">start-normal</a>, then compare <a href="bench/v1/shop/start-look.html">start-look</a> (near-white price, square cards, green button) and <a href="bench/v1/shop/start-shift.html">start-shift</a> (a promo banner appears late).</dd>
+<dt>We record</dt><dd>Visual change caught (out of 3 changes)? False alarms on the late banner?</dd></dl></div>
+
+<div class="task"><h3><span class="num">8</span>The tricky parts of the test lab</h3>
+<dl><dt>Run</dt><dd>On <a href="bench/v1/shop/lab.html">the test lab</a>: wait for the late message, confirm the in-page dialog, fill the iframe form, click the button inside shadow DOM, open the new-tab link and pick a file.</dd>
+<dt>We record</dt><dd>How many of the 6 the tool handled without custom code.</dd></dl></div>
+
+<h2>Extra checks (recorded, not part of the 8 tasks)</h2>
+<p class="sub">Many tools also claim API, network and accessibility testing. Where a tool offers these, we run two extra checks and report them next to the 8 tasks.</p>
+<div class="task"><h3><span class="num">+</span>A failing API call</h3>
+<dl><dt>Run</dt><dd>On <a href="bench/v1/shop/start-apierror.html">start-apierror</a>, the product request returns 404 and the page shows an error.</dd>
+<dt>We record</dt><dd>Did the tool's network or API check flag the failed request, or report the page as fine?</dd></dl></div>
+<div class="task"><h3><span class="num">+</span>Known accessibility issues</h3>
+<dl><dt>Run</dt><dd>On <a href="bench/v1/shop/start-a11ybug.html">start-a11ybug</a>: the search box and two filters have no label, and prices are low contrast.</dd>
+<dt>We record</dt><dd>How many of the 4 seeded issues the tool's accessibility check reported (search label, 2 filter labels, price contrast), and any false alarms on <a href="bench/v1/shop/start-normal.html">start-normal</a>.</dd></dl></div>
+
+<h2>Two more results on every tool</h2>
+<table class="tbl"><thead><tr><th>Result</th><th>What we record</th></tr></thead><tbody>
+<tr><td>Cost</td><td>The price for a 5-person team for one month, with the date we checked it, plus the credits or minutes our runs used.</td></tr>
+<tr><td>Lock-in</td><td>Can you export plain Playwright or Selenium code, or do the tests only run inside the vendor's tool?</td></tr>
+</tbody></table>
+
+<h2>Rules that keep it fair</h2>
+<ul>
+<li><strong>Default setup only.</strong> Each test is built the way the vendor's own getting-started guide shows.</li>
+<li><strong>Rules first, results after.</strong> This page and its date are published before any tool runs the benchmark.</li>
+<li><strong>Right of reply.</strong> Each vendor sees its results 7 days before we publish. A proven setup mistake means a re-run; nothing else changes a number.</li>
+<li><strong>Hosting hiccups are not tool failures.</strong> If our host's "checking your browser" page blocks a cloud run, we re-run it and note it; it never counts against the tool.</li>
+<li><strong>Terms check.</strong> We read each vendor's terms before running, and ask in writing if publishing results is unclear.</li>
+<li><strong>No single winner score.</strong> Each task keeps its own result.</li>
+<li><strong>Money never changes a result.</strong> If a vendor ever pays for testing time, the review says so at the top, and the result stays ours.</li>
+<li><strong>What we did not test</strong> is listed on every result.</li>
+</ul>
+
+<h2>Results</h2>
+<p>First results are planned for Q1 2027 on <a href="https://aitestingguide.com/">AI Testing Guide</a>. Each tool's review will show its benchmark result in its scorecard. Until a tool has run the benchmark, its review says "Not yet run".</p>
+
+<div class="note"><strong>Run it yourself.</strong> The shop is free and public, and so are the start pages. If you run a tool through these tasks, we would like to hear your result: hello@aitestingguide.com. Source code: <a href="https://github.com/zainbasra/aitg-test-kits/tree/main/demo-shop">GitHub</a>.</div>
+
+<h2>Changelog</h2>
+<ul><li><strong>v1</strong> (13 Dec 2026): first published version of the 8 tasks and rules, on shop v3.1.0 (frozen at /bench/v1/).</li></ul>
+<p><a href="./">&larr; Back to the demo shop home</a></p>
+</main>
+<div class="foot"><main>AITG Benchmark by <a href="https://aitestingguide.com/">AI Testing Guide</a>. The shop is a fake practice site: nothing is sold and no data is sent anywhere.</main></div>
+</body></html>

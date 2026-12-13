@@ -1,4 +1,4 @@
-# AITG Demo Shop (v3.0.0)
+# AITG Demo Shop (v3.1.0)
 
 A free fake shop for practising test automation: Playwright, Selenium, Cypress, codeless tools and AI test agents.
 Live copy: https://demo.aitestingguide.com/ · used for the hands-on tests on [AI Testing Guide](https://aitestingguide.com/).

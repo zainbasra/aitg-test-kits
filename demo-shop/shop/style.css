@@ -48,3 +48,6 @@ body.v-b button.add{background:#2b8a3e;border-color:#2b8a3e}
 @media (max-width:600px){h1{font-size:22px}.top{padding:10px 14px}main{padding:16px 14px 48px}nav{gap:10px;font-size:15px}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 input,select{max-width:100%}.lab-box{overflow-wrap:anywhere}.lab-box table{display:block;overflow-x:auto}
+
+/* a11ybug switch: deliberately low-contrast prices (about 1.6:1) */
+body.a11y-bug .price{color:#c5cad6}

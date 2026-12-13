@@ -2,7 +2,7 @@
    Everything runs in the browser. No data is sent anywhere. */
 (function () {
   'use strict';
-  var VERSION = '3.0.0';
+  var VERSION = '3.1.0';
   var PRODUCTS = [
     { id: 1, name: 'Mechanical keyboard', cat: 'Keyboards', price: 49, stock: 12, icon: '⌨️', desc: 'Tactile switches, full size, USB-C.' },
     { id: 2, name: 'Compact keyboard', cat: 'Keyboards', price: 39, stock: 0, icon: '⌨️', desc: '75% layout. Out of stock on purpose.' },
@@ -29,7 +29,7 @@
 
   // ---------- test switches (URL wins, then saved) ----------
   var params = new URLSearchParams(location.search);
-  var SW_KEYS = ['delay', 'look', 'rename', 'flaky', 'shift', 'idonly'];
+  var SW_KEYS = ['delay', 'look', 'rename', 'flaky', 'shift', 'idonly', 'bugtotal', 'bugorder', 'buglink', 'apierror', 'a11ybug'];
   var sw = get('switches', {});
   SW_KEYS.forEach(function (k) { if (params.has(k)) sw[k] = params.get(k); });
   set('switches', sw);
@@ -39,6 +39,17 @@
     var base = on('delay') ? 1500 : 300;
     if (on('flaky')) base = Math.floor(Math.random() * 3000);
     return wait(base);
+  }
+
+  // product list API: the products page reads api/products.json (same data as below; falls back if it cannot load)
+  // apierror switch: the request goes to a missing file, so the API answers 404 and the page shows an error
+  function loadProducts() {
+    if (!window.fetch || location.protocol === 'file:') return Promise.resolve(on('apierror') ? { error: 404 } : {});
+    var url = on('apierror') ? 'api/products-v0.json' : 'api/products.json';
+    return fetch(url, { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) return { error: r.status };
+      return r.json().then(function (d) { if (d && Array.isArray(d.products) && d.products.length) PRODUCTS = d.products; return {}; });
+    }).catch(function () { return on('apierror') ? { error: 0 } : {}; });
   }
 
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
@@ -111,6 +122,13 @@
       '<select id="sort" data-testid="sort" aria-label="Sort"><option value="name">Name A-Z</option><option value="price-asc">Price low-high</option><option value="price-desc">Price high-low</option></select>' +
       '<label class="muted" style="font-weight:400;margin:0"><input type="checkbox" id="instock" data-testid="in-stock"> In stock only</label></div>' +
       '<p id="count" class="muted" data-testid="result-count"></p><div id="list" class="grid" data-testid="product-list"><p class="spinner" id="loading">Loading products…</p></div>');
+    if (on('a11ybug')) {
+      // a11ybug switch: seeded accessibility issues (missing labels, low contrast)
+      var lab = m.querySelector('label[for=q]'); if (lab) lab.parentNode.removeChild(lab);
+      var qi = document.getElementById('q'); qi.removeAttribute('placeholder');
+      ['cat', 'sort'].forEach(function (id) { document.getElementById(id).removeAttribute('aria-label'); });
+      document.body.classList.add('a11y-bug');
+    }
     var cats = PRODUCTS.map(function (p) { return p.cat; }).filter(function (c, i, a) { return a.indexOf(c) === i; });
     var sel = document.getElementById('cat');
     cats.forEach(function (c) { sel.insertAdjacentHTML('beforeend', '<option>' + c + '</option>'); });
@@ -122,12 +140,17 @@
       document.getElementById('count').textContent = list.length + ' product' + (list.length === 1 ? '' : 's');
       document.getElementById('list').innerHTML = list.length ? list.map(function (p) {
         return '<article class="card" data-testid="product-card" data-product-id="' + p.id + '"><div class="thumb" aria-hidden="true">' + p.icon + '</div>' +
-          '<h2><a href="product.html?id=' + p.id + '" data-testid="product-link">' + esc(p.name) + '</a></h2><p class="muted">' + p.cat + '</p>' +
+          '<h2><a href="product.html?id=' + (on('buglink') && p.id === 1 ? 4 : p.id) + '" data-testid="product-link">' + esc(p.name) + '</a></h2><p class="muted">' + p.cat + '</p>' +
           '<p class="price" data-testid="price">' + money(p.price) + '</p>' +
           (p.stock ? '<button class="add" ' + addAttrs(p.id) + ' data-id="' + p.id + '">' + addLabel() + '</button>' : '<button disabled data-testid="sold-out">Sold out</button>') + '</article>';
       }).join('') : '<p data-testid="no-results">No products match your search.</p>';
     }
-    loadDelay().then(function () {
+    Promise.all([loadDelay(), loadProducts()]).then(function (res) {
+      if (res[1] && res[1].error !== undefined) {
+        document.getElementById('count').textContent = '';
+        document.getElementById('list').innerHTML = '<p class="err" role="alert" data-testid="load-error">Products could not be loaded (error ' + res[1].error + '). Please try again later.</p>';
+        return;
+      }
       draw();
       if (on('shift')) setTimeout(function () { var pr = document.getElementById('promo'); pr.className = 'shift-ad on'; pr.textContent = 'Promo: free shipping this week (this banner appears late to shift the layout).'; }, 1200);
     });
@@ -150,7 +173,9 @@
   function totals(c, coupon) {
     var sub = c.reduce(function (a, i) { return a + byId(i.id).price * i.qty; }, 0);
     var disc = coupon && COUPONS[coupon] ? sub * COUPONS[coupon] : 0;
-    var ship = sub - disc >= 100 || sub === 0 ? 0 : 7;
+    // bugtotal switch: seeded bug, an order of exactly $100 is charged shipping
+    var free = on('bugtotal') ? sub - disc > 100 : sub - disc >= 100;
+    var ship = free || sub === 0 ? 0 : 7;
     return { sub: sub, disc: disc, ship: ship, total: sub - disc + ship };
   }
 
@@ -231,7 +256,7 @@
       '<label for="country">Country</label><select id="country" data-testid="country"><option value="">Choose…</option><option>Pakistan</option><option>United States</option><option>United Kingdom</option><option>Germany</option></select><div class="err" id="country-err" data-testid="country-error"></div>' +
       '<label style="font-weight:400"><input type="checkbox" id="terms" data-testid="terms"> I accept the <a href="#" id="terms-link">practice terms</a></label><div class="err" id="terms-err" data-testid="terms-error"></div>' +
       '<p><strong>Total: <span data-testid="total">' + money(t.total) + '</span></strong></p><p class="muted">Fake payment. Nothing is charged and nothing leaves your browser.</p>' +
-      '<button type="submit" id="place-order" data-testid="place-order">Place order</button></form>';
+      '<button type="submit" id="place-order" data-testid="place-order"' + (on('bugorder') ? ' disabled' : '') + '>Place order</button></form>';
     function f(id, lab, type) { return '<label for="' + id + '">' + lab + '</label><input id="' + id + '" type="' + type + '" data-testid="' + id + '" style="width:100%"><div class="err" id="' + id + '-err" data-testid="' + id + '-error"></div>'; }
     document.getElementById('terms-link').onclick = function (e) { e.preventDefault(); openModal('Practice terms', 'This is a fake shop for testing. No goods, no payments, no personal data stored outside your browser.', function () {}); };
     document.getElementById('co').onsubmit = function (e) {
@@ -277,7 +302,12 @@
       rename: 'Refactor: "Add to cart" becomes "Add to basket", and its id and data-testid change.',
       idonly: 'Locator-only refactor: "Add to cart" keeps its text, but its id and data-testid change.',
       flaky: 'Flaky: random load time from 0 to 3 s on every page.',
-      shift: 'Layout shift: a promo banner appears late and pushes the products down.'
+      shift: 'Layout shift: a promo banner appears late and pushes the products down.',
+      bugtotal: 'Seeded bug: an order of exactly $100 after discount is charged $7 shipping (it should be free).',
+      bugorder: 'Seeded bug: the Place order button stays disabled, so no order can be placed.',
+      buglink: 'Seeded bug: the Mechanical keyboard link opens the Webcam HD page.',
+      apierror: 'Failing API: the product request returns 404 and the page shows an error instead of products.',
+      a11ybug: 'Seeded accessibility issues: the search box and the two filters lose their labels, and prices turn low contrast.'
     };
     var m = document.getElementById('main');
     m.innerHTML = '<h1>Test switches</h1><p>Turn on changes to see whether your tests (or a tool’s self-healing) cope. They are saved in this browser. You can also set them in the address, for example <code>index.html?rename=1&amp;delay=1</code>.</p><form class="card switches" id="sw" data-testid="switches">' +

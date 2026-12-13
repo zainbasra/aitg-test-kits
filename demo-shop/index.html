@@ -1,48 +1,160 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AITG Demo Shop: a free practice site for test automation</title>
-<meta name="description" content="A free fake shop for practising Playwright, Selenium, Cypress and AI testing tools: login, search, cart, checkout validation, test switches and a test lab of tricky cases.">
+<title>AITG Demo Shop: free practice site for test automation</title>
+<meta name="description" content="A free fake shop for practicing Playwright, Selenium, Cypress and AI testing tools: 10 exercises with expected results, 11 test switches incl. seeded bugs, a failing API and accessibility issues, and a test lab.">
 <link rel="canonical" href="https://demo.aitestingguide.com/">
-<link rel="stylesheet" href="shop/style.css?v=3.0.0">
-<style>.hero{background:#fff;border-bottom:1px solid #dfe3ef}.hero main{padding-top:36px}.lead{font-size:19px;color:#3d4463}ul.tick li{margin:6px 0}code{background:#eef1fb;padding:1px 5px;border-radius:4px}</style>
+<link rel="stylesheet" href="shop/style.css?v=3.1.0">
+<style>
+.hero{background:linear-gradient(135deg,#0b1736 0%,#13265a 100%);color:#e2e8f0;border-bottom:1px solid #1e2d5c}
+.hero main{padding-top:40px;padding-bottom:36px}
+.hero .kicker{color:#22d3ee;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin:0 0 8px}
+.hero h1{color:#fff;font-size:clamp(28px,5vw,38px);line-height:1.15;margin:0 0 12px}
+.hero .lead{font-size:clamp(16px,2.4vw,19px);color:#cbd5e1;max-width:760px;margin:0 0 18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;list-style:none}
+.chips li{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:4px 12px;font-size:14px;color:#e2e8f0}
+.chips li.ok{background:#065f46;border-color:#10b981;color:#d1fae5}
+.cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.cta .btn{background:#22d3ee;border-color:#22d3ee;color:#0b1736;font-weight:700}
+.cta .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.45);font-weight:600}
+main.page{max-width:980px;margin:0 auto;padding:28px 20px 40px}
+main.page h2{font-size:clamp(22px,3.4vw,27px);margin:36px 0 10px}
+main.page h2:first-child{margin-top:0}
+.sub{color:var(--muted);margin:0 0 14px}
+.tbl{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:15px}
+.tbl th,.tbl td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+.tbl th{background:#eef1fb;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:#3d4463}
+.tbl tr:last-child td{border-bottom:0}
+.lvl{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.l1{background:#d3f9d8;color:#2b8a3e}.l2{background:#fff3bf;color:#a15c00}.l3{background:#ffe3e3;color:#c92a2a}
+.exp{color:#14182b}.exp strong{white-space:nowrap}
+code{background:#eef1fb;padding:1px 5px;border-radius:4px;font-size:.92em}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:14px}
+.box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px}
+.box h3{margin:0 0 6px;font-size:17px}
+.box ul{margin:6px 0 0;padding-left:20px}.box li{margin:4px 0}
+.note{background:#e7f5ff;border:1px solid #a5d8ff;border-radius:10px;padding:14px 16px}
+.foot{border-top:1px solid var(--line);background:#fff}
+.foot main{padding:18px 20px;color:var(--muted);font-size:14px}
+@media (max-width:640px){
+ .tbl thead{display:none}
+ .tbl,.tbl tbody,.tbl td{display:block;width:100%}
+ .tbl tr{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;border-bottom:1px solid var(--line);padding:10px 12px}
+ .tbl td{border:0;padding:2px 0}
+ .tbl td.n{width:auto;font-weight:800;font-size:15px}
+ .tbl td.n::before{content:"Exercise ";font-weight:800}
+ .tbl td.lv{width:auto;order:1}
+ .tbl td.x,.tbl td.exp{order:2;width:100%}
+ .tbl td.x{font-weight:600}
+ .tbl td.exp{background:#f4f8ff;border-left:3px solid var(--brand);padding:6px 10px;border-radius:4px;margin-top:4px}
+ .tbl td.exp::before{content:"Expected: ";font-weight:700;color:var(--brand)}
+ .tbl td.sw{width:auto}
+ .tbl td.sw2{width:100%}
+ .tbl td.sw3{width:100%;color:var(--muted);font-size:14px}
+ .tbl td.sw3::before{content:"Tests: ";font-weight:700}
+}
+</style>
 </head><body>
+
 <div class="hero"><main>
-<p class="muted">AI Testing Guide &middot; practice site &middot; v3.0.0 (23 Nov 2026)</p>
-<h1 style="font-size:34px">AITG Demo Shop: a free practice site for test automation</h1>
-<p class="lead">A small fake shop you can point any testing tool at: Playwright, Selenium, Cypress, codeless tools or AI test agents. Fake data only. Nothing is sold, and nothing you type leaves your browser.</p>
-<p><a class="btn" href="shop/index.html">Open the shop</a> &nbsp; <a href="shop/lab.html">Open the test lab</a></p>
-</main></div>
-<main>
-<h2>What you can test</h2>
-<ul class="tick">
-<li><strong>Login</strong> with a working account, a wrong password and a locked account.</li>
-<li><strong>Product list</strong> with search, category filter, sort and an in-stock filter (12 products, one sold out).</li>
-<li><strong>Cart</strong>: add, change quantity, remove, coupon codes, free-shipping rule, and a confirm dialog to clear it.</li>
-<li><strong>Checkout form</strong> with validation messages for every field, then an order number and an order history.</li>
-<li><strong>Test lab</strong>: an element that appears late, an in-page confirm dialog, an iframe, a button in shadow DOM, a new-tab link, ids that change on every load, a sortable table and a file picker.</li>
+<p class="kicker">AI Testing Guide &middot; practice site &middot; v3.1.0</p>
+<h1>AITG Demo Shop: a free practice site for test automation</h1>
+<p class="lead">A small fake shop you can point any testing tool at: Playwright, Selenium, Cypress, codeless tools or AI test agents. Start with the exercises below; each one has an exact expected result, so you know when your test is right.</p>
+<ul class="chips">
+<li class="ok">&#10003; Free, no sign-up</li><li>Fake data only</li><li>Nothing leaves your browser</li><li>10 exercises with answers</li><li>11 test switches</li>
 </ul>
-<h2>Test switches</h2>
-<p>Turn on a change to see whether your tests, or a tool's self-healing, still pass. Set them on the <a href="shop/switches.html">switches page</a> or in the address:</p>
-<table><tbody>
-<tr><td><code>?delay=1</code></td><td>Slow loading (1.5 s).</td></tr>
-<tr><td><code>?flaky=1</code></td><td>Random load time from 0 to 3 s, so timing-dependent tests become flaky.</td></tr>
-<tr><td><code>?rename=1</code></td><td>"Add to cart" becomes "Add to basket", with a new id and test id.</td></tr>
-<tr><td><code>?look=1</code></td><td>Visual change: near-white price, square cards, green button.</td></tr>
-<tr><td><code>?shift=1</code></td><td>A promo banner appears late and shifts the layout.</td></tr>
+<div class="cta">
+<a class="btn" href="shop/index.html">Open the shop</a>
+<a class="btn ghost" href="#exercises">See the exercises</a>
+<a class="btn ghost" href="bench.html">The benchmark</a>
+</div>
+</main></div>
+
+<main class="page">
+
+<h2 id="exercises">Practice exercises with expected results</h2>
+<p class="sub">Write a test for each one, then compare with the expected result. Log in first for anything that reaches checkout.</p>
+<table class="tbl">
+<thead><tr><th>#</th><th>Exercise</th><th>Expected result</th><th>Level</th></tr></thead>
+<tbody>
+<tr><td class="n">1</td><td class="x">Log in with <code>demo@aitg.test</code> / <code>Demo123!</code>. Then try a wrong password, then <code>locked@aitg.test</code>.</td><td class="exp">Logged in. Wrong password: <strong>"Email or password is wrong"</strong>. Locked account: <strong>"This account is locked"</strong>.</td><td class="lv"><span class="lvl l1">Beginner</span></td></tr>
+<tr><td class="n">2</td><td class="x">Add the Mechanical keyboard to the cart and open the cart.</td><td class="exp">Subtotal $49.00, shipping $7.00, <strong>total $56.00</strong>.</td><td class="lv"><span class="lvl l1">Beginner</span></td></tr>
+<tr><td class="n">3</td><td class="x">Finish exercise 2: check out with valid details and place the order.</td><td class="exp">A confirmation page with an order number starting <strong>AITG-</strong>, and the order in your order history.</td><td class="lv"><span class="lvl l1">Beginner</span></td></tr>
+<tr><td class="n">4</td><td class="x">Apply coupon <code>SAVE10</code> to the Mechanical keyboard. Then try a made-up code.</td><td class="exp">10% off: <strong>total $51.10</strong>. Unknown code: <strong>"That coupon is not valid"</strong>.</td><td class="lv"><span class="lvl l2">Intermediate</span></td></tr>
+<tr><td class="n">5</td><td class="x">Boundary test: 4 &times; Wireless mouse, then 3 &times; Wireless mouse.</td><td class="exp">4 mice ($100): shipping <strong>Free</strong>, <strong>total $100.00</strong>. 3 mice ($75): <strong>total $82.00</strong>.</td><td class="lv"><span class="lvl l2">Intermediate</span></td></tr>
+<tr><td class="n">6</td><td class="x">Webcam 4K + Webcam HD ($188), then coupon <code>HALF</code>.</td><td class="exp">50% off drops the order below $100, so shipping comes back: <strong>total $101.00</strong>.</td><td class="lv"><span class="lvl l3">Tricky</span></td></tr>
+<tr><td class="n">7</td><td class="x">At checkout, enter postcode <code>1234</code>; separately, leave the terms box unticked.</td><td class="exp"><strong>"Postcode must be 5 digits"</strong> and <strong>"Accept the terms to continue"</strong>. No order is placed.</td><td class="lv"><span class="lvl l2">Intermediate</span></td></tr>
+<tr><td class="n">8</td><td class="x">Self-healing check: run your exercise 2 test, then run it again with <code>?rename=1</code> on the shop URL.</td><td class="exp">"Add to cart" becomes "Add to basket" with a new id. Did your test (or your tool) still pass?</td><td class="lv"><span class="lvl l3">Tricky</span></td></tr>
+<tr><td class="n">9</td><td class="x">Flaky check: open the product list with <code>?flaky=1</code> and run a "12 products shown" test 20 times.</td><td class="exp">Tests with short fixed waits fail some runs. In <a href="https://aitestingguide.com/flaky-tests/">our run</a>, a 1-second hard wait failed most of them; a web-first assertion failed none.</td><td class="lv"><span class="lvl l3">Tricky</span></td></tr>
+<tr><td class="n">10</td><td class="x">Bug hunt: run your exercise 5 test (4 &times; Wireless mouse) with <code>?bugtotal=1</code>.</td><td class="exp">Your test should <strong>fail</strong>: the shop now charges $7 shipping, <strong>total $107.00</strong>. A passing test means it missed the bug.</td><td class="lv"><span class="lvl l3">Tricky</span></td></tr>
 </tbody></table>
-<p class="muted">Switches are saved in your browser. Use "Reset shop" in the footer to clear the cart, orders, login and switches.</p>
-<h2>Practice data</h2>
-<p>Account: <code>demo@aitg.test</code> / <code>Demo123!</code>. Locked account: <code>locked@aitg.test</code> (same password). Coupons: <code>SAVE10</code> and <code>HALF</code>. Stable hooks: most elements carry a <code>data-testid</code>.</p>
+
+<h2>Test switches</h2>
+<p class="sub">Turn on a change to see whether your tests, or a tool's self-healing, still pass. Use the <a href="shop/switches.html">switches page</a> or add them to the address.</p>
+<table class="tbl">
+<thead><tr><th>Switch</th><th>What changes</th><th>What it tests</th></tr></thead>
+<tbody>
+<tr><td class="sw"><code>?delay=1</code></td><td class="sw2">Pages load slowly (1.5 s).</td><td class="sw3">Waits and timeouts</td></tr>
+<tr><td class="sw"><code>?flaky=1</code></td><td class="sw2">Random load time from 0 to 3 s.</td><td class="sw3">Flaky, timing-dependent tests</td></tr>
+<tr><td class="sw"><code>?rename=1</code></td><td class="sw2">"Add to cart" becomes "Add to basket", with a new id and test id.</td><td class="sw3">Locators and self-healing</td></tr>
+<tr><td class="sw"><code>?idonly=1</code></td><td class="sw2">"Add to cart" keeps its text, but its id and test id change.</td><td class="sw3">Locator-only changes, self-healing</td></tr>
+<tr><td class="sw"><code>?look=1</code></td><td class="sw2">Near-white price, square cards, green button.</td><td class="sw3">Visual testing</td></tr>
+<tr><td class="sw"><code>?shift=1</code></td><td class="sw2">A promo banner appears late and shifts the layout.</td><td class="sw3">Layout shift, visual checks</td></tr>
+<tr><td class="sw"><code>?bugtotal=1</code></td><td class="sw2">Seeded bug: an order of exactly $100 is charged $7 shipping.</td><td class="sw3">Does your test catch a real bug?</td></tr>
+<tr><td class="sw"><code>?bugorder=1</code></td><td class="sw2">Seeded bug: the Place order button stays disabled.</td><td class="sw3">Does your test catch a real bug?</td></tr>
+<tr><td class="sw"><code>?buglink=1</code></td><td class="sw2">Seeded bug: the Mechanical keyboard link opens the Webcam HD page.</td><td class="sw3">Does your test catch a real bug?</td></tr>
+<tr><td class="sw"><code>?apierror=1</code></td><td class="sw2">The product request returns 404 and the page shows an error instead of products.</td><td class="sw3">API and network checks, error handling</td></tr>
+<tr><td class="sw"><code>?a11ybug=1</code></td><td class="sw2">The search box and filters lose their labels; prices turn low contrast.</td><td class="sw3">Accessibility checks</td></tr>
+</tbody></table>
+<p class="muted">Switches are saved in your browser. Use "Reset shop" in the shop footer to clear the cart, orders, login and switches. For tools that cannot change a saved test's start link, each scenario has its own start page that sets every switch, for example <a href="shop/start-normal.html">start-normal</a>, <a href="shop/start-rename.html">start-rename</a> or <a href="shop/start-bugtotal.html">start-bugtotal</a>.</p>
+
+<h2>What else is in the shop</h2>
+<div class="grid2">
+<div class="box"><h3>Shop pages</h3><ul>
+<li>12 products with search, category filter, sort and an in-stock filter (one is sold out)</li>
+<li>Cart with quantities, remove, coupons and a confirm dialog to clear it</li>
+<li>Checkout with validation on every field, confirmation and order history</li></ul></div>
+<div class="box"><h3><a href="shop/lab.html">Test lab</a>: the tricky parts</h3><ul>
+<li>An element that appears late and an in-page modal</li>
+<li>An iframe form and a button inside shadow DOM</li>
+<li>A new-tab link, ids that change on every load, a sortable table and a file picker</li></ul></div>
+<div class="box"><h3>Practice data</h3><ul>
+<li>Account: <code>demo@aitg.test</code> / <code>Demo123!</code></li>
+<li>Locked account: <code>locked@aitg.test</code> (same password)</li>
+<li>Coupons: <code>SAVE10</code> (10%), <code>HALF</code> (50%); free shipping from $100 after discount</li>
+<li>Most elements carry a <code>data-testid</code></li></ul></div>
+<div class="box"><h3>Product API</h3><p style="margin:0">The product list loads from <a href="shop/api/products.json"><code>shop/api/products.json</code></a> (12 products), so you can practice API checks and network assertions on a real request. Turn on <code>?apierror=1</code> to make that request fail with a 404.</p></div>
+<div class="box"><h3>Source code</h3><p style="margin:0">The whole shop is on GitHub: <a href="https://github.com/zainbasra/aitg-test-kits/tree/main/demo-shop">zainbasra/aitg-test-kits</a>. Run it locally if you want to test offline or change it.</p></div>
+</div>
+
+<h2>The AITG Benchmark</h2>
+<p class="sub">Every testing tool we review runs the same 8 tasks on this shop: writing a checkout test from one sentence, replays, locator changes, three seeded bugs, a visual change and the test lab. The tasks and rules are public before any tool runs them.</p>
+<p><a class="btn" href="bench.html">See the 8 benchmark tasks</a></p>
+
+<h2>Where we used it</h2>
+<p class="sub">AI Testing Guide runs its hands-on tests on this shop, so every tool faces the same pages. Each article names the shop version it used.</p>
+<ul>
+<li><a href="https://aitestingguide.com/flaky-tests/">Flaky tests: causes and fixes we measured</a> (the <code>?flaky=1</code> switch)</li>
+<li><a href="https://aitestingguide.com/playwright-locators/">Playwright locators: 9 types tested against a renamed button</a> (the <code>?rename=1</code> switch)</li>
+<li><a href="https://aitestingguide.com/regression-testing-tools/">Regression testing tools: the same suite in Selenium, Playwright and TestCafe</a></li>
+<li><a href="https://aitestingguide.com/browserstack-alternatives/">BrowserStack alternatives: the same 5 tests on each cloud</a></li>
+</ul>
+<p class="muted">How we test tools: <a href="https://aitestingguide.com/how-we-test/">aitestingguide.com/how-we-test</a></p>
+
 <h2>Rules</h2>
 <ul>
-<li>Use it for learning and for testing tools. Keep load light: no load tests, scanners or bots against this site.</li>
-<li>It is a static site with no server logic, so there is nothing to attack. Security practice belongs on a local app such as OWASP Juice Shop.</li>
+<li>Use it for learning and for testing tools. Keep load light: no load tests, scanners or bots.</li>
+<li>It is a static site with no server logic, so there is nothing to attack. Practice security on a local app such as OWASP Juice Shop.</li>
 <li>The shop pages are not indexed by search engines; this page is.</li>
 </ul>
-<h2>Why it exists</h2>
-<p>We use it for the hands-on tests on <a href="https://aitestingguide.com/">AI Testing Guide</a>, so every tool runs against the same pages. Articles name the shop version they used. Read <a href="https://aitestingguide.com/how-we-test/">how we test</a>.</p>
+
+<div class="note"><strong>Run a list of practice sites?</strong> You are welcome to add this one. Name: AITG Demo Shop. Link: https://demo.aitestingguide.com/. One line: a free fake shop with exercises, switches for self-healing and flaky tests, and a test lab. Questions: hello@aitestingguide.com</div>
+
 <h2>Changelog</h2>
-<ul><li><strong>3.0.0</strong> (23 Nov 2026): first public version: login, search and filters, cart with coupons, checkout validation, orders, test switches, test lab.</li></ul>
+<ul>
+<li><strong>3.1.0</strong> (13 Dec 2026): 3 seeded-bug switches (bugtotal, bugorder, buglink), a failing-API switch (apierror), an accessibility-issues switch (a11ybug), product list from a JSON API, a start page per scenario, the AITG Benchmark page, and a new home page with 10 exercises. Everything new is off by default; all 3.0.0 behavior is unchanged.</li>
+<li><strong>3.0.0</strong> (23 Nov 2026): first public version: login, search and filters, cart with coupons, checkout validation, orders, test switches, test lab.</li>
+</ul>
 </main>
-<footer>AITG Demo Shop &middot; by <a href="https://aitestingguide.com/">AI Testing Guide</a> &middot; fake data, nothing is sold</footer>
+
+<div class="foot"><main>AITG Demo Shop is a practice site by <a href="https://aitestingguide.com/">AI Testing Guide</a>. It is not a real shop: nothing is sold and no data is sent anywhere.</main></div>
 </body></html>
