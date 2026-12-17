@@ -1,0 +1,14 @@
+{
+  "name": "aitg-flaky-tests-kit",
+  "private": true,
+  "description": "Reproduce the AI Testing Guide flaky-tests study (Playwright, AITG Demo Shop v3.0.0 flaky switch).",
+  "scripts": {
+    "control": "FLAKY=0 RETRIES=0 OUT=results/control.json playwright test --repeat-each=40",
+    "flaky": "FLAKY=1 RETRIES=0 OUT=results/flaky-no-retries.json playwright test --repeat-each=40",
+    "flaky:retries": "FLAKY=1 RETRIES=2 OUT=results/flaky-retries-2.json playwright test --repeat-each=40",
+    "b-only": "FLAKY=1 RETRIES=2 OUT=results/b-only-retries-2.json playwright test --repeat-each=20 -g \"B web-first\"",
+    "b-only:fail-on-flaky": "FLAKY=1 RETRIES=2 OUT=results/b-only-fail-on-flaky.json playwright test --repeat-each=20 -g \"B web-first\" --fail-on-flaky-tests",
+    "summary": "node summarize.js results"
+  },
+  "devDependencies": { "@playwright/test": "1.63.0" }
+}
