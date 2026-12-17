@@ -29,7 +29,7 @@ npm run summary
 On Windows use Git Bash or WSL for the `FLAKY=... RETRIES=...` syntax, or set the variables first. To run against the hosted demo shop instead of the local copy: `BASE_URL=https://demo.aitestingguide.com npm run flaky` (note: the hosted shop is now v3.1.0).
 
 ## Published results (from the article, 30 Nov 2026)
-Playwright 1.63.0, Chromium headless, 4 workers, cloud Linux container. Two runs of 40 per cell (about 12:45 and 23:40 PKT), so each cell is out of 80.
+Playwright 1.63.0, Chromium headless (the run-1 notes record build 158.0.8127.36), 4 workers, cloud Linux container. Two runs of 40 per cell (about 12:45 and 23:40 PKT), so each cell is out of 80.
 
 | Setup | A: hard wait 1 s | B: wait up to 2 s | C: wait up to 5 s |
 |---|---|---|---|
@@ -42,7 +42,7 @@ Per run (from our run records): no retries, A 15/40 then 14/40 passed, B 30/40 t
 The original Playwright JSON reports from 30 Nov were not kept (the runs happened in a temporary container). The numbers above come from our run notes written at the time. That is why this kit includes a fresh, complete re-run with all raw reports.
 
 ## Verification re-run (17 Dec 2026, this kit, unchanged tests)
-Playwright 1.63.0, Chromium 158.0.8127.88 headless, 4 workers, Linux x86_64 container with 2 CPUs, local copy of Demo Shop v3.0.0. Raw JSON reports in `results/verification-2026-12-17/`.
+Playwright 1.63.0 and 4 workers (both recorded in the JSON reports), Chromium headless, Linux x86_64 cloud container, local copy of Demo Shop v3.0.0. Raw JSON reports in `results/verification-2026-12-17/`. The Chromium build (158.0.8127.88) and CPU count (2) are not recorded in the reports; they were measured in the same container after the run (17 Dec 2026, 18:20 UTC).
 
 | Setup | A: hard wait 1 s | B: wait up to 2 s | C: wait up to 5 s | Wall time |
 |---|---|---|---|---|
