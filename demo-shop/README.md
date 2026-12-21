@@ -20,6 +20,7 @@ Then open http://localhost:3000/ (or :8080). Use a server rather than opening th
 - `shop/api/products.json`: the product list the shop loads (12 products).
 - `shop/start-*.html`: one start page per scenario (see below).
 - `bench/v1/shop/`: a frozen copy of the shop for benchmark runs, so results stay comparable.
+- `bench/v1.1/shop/`: the v1.1 copy for AI tool runs (21 Dec 2026): neutral start pages (`go-xxxx.html`) and a quiet mode that hides the switch banner and list, so a tool is not told which scenario is on. The page-to-scenario list is published with the first results; its SHA-256 is on `bench.html`.
 
 ## What you can test
 - Login: `demo@aitg.test` / `Demo123!`, a wrong password, and a locked account `locked@aitg.test`.
