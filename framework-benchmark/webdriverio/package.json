@@ -1,0 +1,14 @@
+{
+  "name": "aitg-bench-webdriverio",
+  "private": true,
+  "type": "module",
+  "description": "WebdriverIO tests for the AITG Demo Shop (served locally)",
+  "scripts": { "wdio": "wdio run ./wdio.conf.js" },
+  "devDependencies": {
+    "@wdio/cli": "10.2.0",
+    "@wdio/local-runner": "10.2.0",
+    "@wdio/mocha-framework": "10.2.0",
+    "@wdio/spec-reporter": "10.2.0",
+    "@wdio/visual-service": "11.1.0"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "aitg-bench-cypress",
+  "private": true,
+  "description": "Cypress baseline for the AITG Demo Shop (served locally)",
+  "scripts": { "test": "cypress run --browser chrome" },
+  "devDependencies": { "cypress": "16.6.0" }
+}

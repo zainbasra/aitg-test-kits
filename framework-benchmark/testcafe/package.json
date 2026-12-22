@@ -1,0 +1,6 @@
+{
+  "name": "aitg-bench-testcafe",
+  "private": true,
+  "description": "TestCafe tests for the AITG Demo Shop (served locally)",
+  "devDependencies": { "testcafe": "3.7.9" }
+}
