@@ -1,0 +1,7 @@
+{
+  "name": "aitg-bench-puppeteer",
+  "private": true,
+  "type": "module",
+  "description": "Puppeteer tests for the AITG Demo Shop (served locally)",
+  "dependencies": { "puppeteer": "26.3.0" }
+}

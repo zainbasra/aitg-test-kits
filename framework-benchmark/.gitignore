@@ -1,0 +1,8 @@
+node_modules/
+venv/
+test-results/
+tmp/
+*-snapshots/
+test/baseline/
+screenshots/
+cypress/screenshots/

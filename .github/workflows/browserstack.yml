@@ -1,0 +1,22 @@
+# BrowserStack Automate run of the AITG cloud-grid suite. Keys come from repo secrets (added by the owner).
+name: cloud-grid on BrowserStack
+on: workflow_dispatch
+jobs:
+  browserstack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install
+        working-directory: cloud-grid
+      - run: npx playwright test -c playwright.bs.config.ts
+        working-directory: cloud-grid
+        env:
+          BROWSERSTACK_USERNAME: ${{ secrets.BROWSERSTACK_USERNAME }}
+          BROWSERSTACK_ACCESS_KEY: ${{ secrets.BROWSERSTACK_ACCESS_KEY }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browserstack-results
+          path: cloud-grid/results.json

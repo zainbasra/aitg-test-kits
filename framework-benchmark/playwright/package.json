@@ -1,0 +1,7 @@
+{
+  "name": "aitg-bench-playwright",
+  "private": true,
+  "description": "Playwright Test baseline for the AITG Demo Shop (served locally)",
+  "scripts": { "test": "playwright test" },
+  "devDependencies": { "@playwright/test": "1.66.1" }
+}

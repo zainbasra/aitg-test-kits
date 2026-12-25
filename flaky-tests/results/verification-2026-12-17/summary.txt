@@ -1,0 +1,21 @@
+
+b-only-fail-on-flaky.json  (wall 22.1 s)
+  B web-first assertion, 2s timeout             passed first try 15, flaky 4, failed 1, attempts 27
+
+b-only-retries-2.json  (wall 26.0 s)
+  B web-first assertion, 2s timeout             passed first try 10, flaky 9, failed 1, attempts 34
+
+control.json  (wall 37.9 s)
+  A hard wait 1s then count                     passed first try 40, flaky 0, failed 0, attempts 40
+  B web-first assertion, 2s timeout             passed first try 40, flaky 0, failed 0, attempts 40
+  C web-first assertion, default 5s timeout     passed first try 40, flaky 0, failed 0, attempts 40
+
+flaky-no-retries.json  (wall 66.9 s)
+  A hard wait 1s then count                     passed first try 11, flaky 0, failed 29, attempts 40
+  B web-first assertion, 2s timeout             passed first try 31, flaky 0, failed 9, attempts 40
+  C web-first assertion, default 5s timeout     passed first try 40, flaky 0, failed 0, attempts 40
+
+flaky-retries-2.json  (wall 101.2 s)
+  A hard wait 1s then count                     passed first try 14, flaky 17, failed 9, attempts 81
+  B web-first assertion, 2s timeout             passed first try 28, flaky 11, failed 1, attempts 56
+  C web-first assertion, default 5s timeout     passed first try 40, flaky 0, failed 0, attempts 40

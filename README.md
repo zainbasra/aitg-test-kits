@@ -8,6 +8,7 @@ Small, runnable files behind the hands-on tests published on [AITestingGuide.com
 
 | Folder | Contents | Used in |
 |---|---|---|
+| `framework-benchmark/` | The same 8 benchmark tasks in Playwright, Selenium, Cypress, WebdriverIO, Puppeteer and TestCafe. Runs on the practice shop in `demo-shop/`. | [Test automation framework benchmark](https://aitestingguide.com/test-automation-framework-benchmark/) |
 | `demo-app/` | Node.js server: a demo shop page (login, delayed "Add to cart", checkout) and a `GET /users` JSON endpoint on port 3000. No dependencies. | all tests below |
 | `cypress-demo/` | Cypress spec `shop.cy.js`: login, wait for the delayed button, checkout, plus a wrong-password check | [Cypress vs Playwright](https://aitestingguide.com/cypress-vs-playwright/), [Cypress vs Selenium](https://aitestingguide.com/cypress-vs-selenium/) |
 | `load-testing/k6-users.js` | k6 script: 100 virtual users, 30 s, `GET /users`, threshold `p(95)<200` | [JMeter vs k6](https://aitestingguide.com/jmeter-vs-k6/) |

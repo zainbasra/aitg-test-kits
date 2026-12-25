@@ -1,0 +1,50 @@
+name: llm-cluster
+
+on:
+  workflow_dispatch:
+    inputs:
+      judge_model:
+        description: "Ollama judge model"
+        default: "qwen2.5:7b"
+      repeats:
+        description: "Agent repeats per request"
+        default: "3"
+
+jobs:
+  llmcluster:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    defaults:
+      run:
+        working-directory: llm-cluster
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Ollama and pull models
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          (ollama serve > ollama.log 2>&1 &)
+          sleep 5
+          ollama pull "${{ inputs.judge_model }}"
+          ollama pull nomic-embed-text
+          ollama --version
+      - name: Install Python packages
+        run: |
+          pip install -r requirements.txt
+          pip freeze | grep -iE '^(ragas|langchain|ollama|deepeval)' | tee results-versions.txt
+      - name: Run LLM cluster tests
+        env:
+          JUDGE_MODEL: ${{ inputs.judge_model }}
+          REPEATS: ${{ inputs.repeats }}
+          DEEPEVAL_TELEMETRY_OPT_OUT: "YES"
+        run: python run.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: llm-cluster-results
+          path: |
+            llm-cluster/results/
+            llm-cluster/results-versions.txt
+            llm-cluster/ollama.log

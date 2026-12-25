@@ -1,0 +1,114 @@
+{
+  "version": "3.1.0",
+  "count": 12,
+  "products": [
+    {
+      "id": 1,
+      "name": "Mechanical keyboard",
+      "cat": "Keyboards",
+      "price": 49,
+      "stock": 12,
+      "icon": "⌨️",
+      "desc": "Tactile switches, full size, USB-C."
+    },
+    {
+      "id": 2,
+      "name": "Compact keyboard",
+      "cat": "Keyboards",
+      "price": 39,
+      "stock": 0,
+      "icon": "⌨️",
+      "desc": "75% layout. Out of stock on purpose."
+    },
+    {
+      "id": 3,
+      "name": "USB-C hub",
+      "cat": "Accessories",
+      "price": 29,
+      "stock": 30,
+      "icon": "🔌",
+      "desc": "6 ports, 100 W pass-through."
+    },
+    {
+      "id": 4,
+      "name": "Webcam HD",
+      "cat": "Video",
+      "price": 59,
+      "stock": 7,
+      "icon": "📷",
+      "desc": "1080p, privacy shutter."
+    },
+    {
+      "id": 5,
+      "name": "Webcam 4K",
+      "cat": "Video",
+      "price": 129,
+      "stock": 3,
+      "icon": "📷",
+      "desc": "4K, auto focus."
+    },
+    {
+      "id": 6,
+      "name": "Wireless mouse",
+      "cat": "Mice",
+      "price": 25,
+      "stock": 40,
+      "icon": "🖱️",
+      "desc": "Silent clicks, 2.4 GHz."
+    },
+    {
+      "id": 7,
+      "name": "Gaming mouse",
+      "cat": "Mice",
+      "price": 45,
+      "stock": 9,
+      "icon": "🖱️",
+      "desc": "7 buttons, RGB."
+    },
+    {
+      "id": 8,
+      "name": "Monitor stand",
+      "cat": "Accessories",
+      "price": 35,
+      "stock": 15,
+      "icon": "🖥️",
+      "desc": "Adjustable height."
+    },
+    {
+      "id": 9,
+      "name": "Headset",
+      "cat": "Audio",
+      "price": 69,
+      "stock": 5,
+      "icon": "🎧",
+      "desc": "Noise cancelling mic."
+    },
+    {
+      "id": 10,
+      "name": "Desk speakers",
+      "cat": "Audio",
+      "price": 79,
+      "stock": 4,
+      "icon": "🔊",
+      "desc": "2 x 10 W."
+    },
+    {
+      "id": 11,
+      "name": "Laptop sleeve",
+      "cat": "Accessories",
+      "price": 19,
+      "stock": 50,
+      "icon": "💼",
+      "desc": "Fits 14 inch."
+    },
+    {
+      "id": 12,
+      "name": "Ring light",
+      "cat": "Video",
+      "price": 33,
+      "stock": 8,
+      "icon": "💡",
+      "desc": "3 colour modes."
+    }
+  ]
+}
