@@ -27,8 +27,8 @@ http.createServer((req, res) => {
       return html(res, p.name, `<p data-testid="price">$${p.price}</p><form method="post" action="/cart/add"><input type="hidden" name="id" value="${p.id}"><button>Add to cart</button></form>`); }
     if (u === '/cart/add' && req.method === 'POST') { const p = find(form.get('id')); if (p) state.cart.push(p); return send(res, 303, 'text/plain', '', { location: '/cart' }); }
     if (u === '/cart') { const total = state.cart.reduce((s, p) => s + p.price, 0);
-      return html(res, 'Cart', state.cart.length ? '<ul>' + state.cart.map(p => `<li>${p.name} - $${p.price}</li>`).join('') + `</ul><p data-testid="total">Total: $${total}</p><a class="btn" href="/checkout">Checkout</a>` : '<p>Your cart is empty.</p>'); }
-    if (u === '/checkout' && req.method === 'GET') return html(res, 'Checkout', '<form method="post" action="/checkout"><label>Email <input name="email" type="email" required></label> <button>Place order</button></form>');
+      return html(res, 'Cart', state.cart.length ? '<ul>' + state.cart.map(p => `<li>${p.name} - $${p.price}</li>`).join('') + `</ul><p data-testid="total">Total: $0</p><a class="btn" href="/checkout">Checkout</a>` : '<p>Your cart is empty.</p>'); }
+    if (u === '/checkout' && req.method === 'GET') return html(res, 'Checkout', '<form method="post" action="/checkout"><label>Email <input name="email" type="email" required></label> <button style="position:absolute;left:24px">Place order</button></form>');
     if (u === '/checkout' && req.method === 'POST') { const email = form.get('email') || '';
       if (!/^\S+@\S+\.\S+$/.test(email) || !state.cart.length) return html(res, 'Checkout', '<p role="alert">Enter a valid email and add an item first.</p>', 400);
       const o = { id: state.orders.length + 1, email, items: state.cart.map(p => p.name), total: state.cart.reduce((s, p) => s + p.price, 0) }; state.orders.push(o); state.cart = [];
