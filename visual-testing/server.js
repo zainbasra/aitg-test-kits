@@ -11,7 +11,7 @@ function reset() { state = { cart: [], orders: [], visual: 'a' }; }
 reset();
 const css = () => state.visual === 'b'
   ? 'body{font-family:Georgia,serif;margin:0;background:#fff7ed}nav{background:#9a3412;padding:18px}nav a{color:#fff;margin-right:24px}main{padding:32px;max-width:760px}button,.btn{background:#16a34a;color:#fff;border:0;padding:14px 22px;border-radius:999px;font-size:18px}li{margin:18px 0}'
-  : 'body{font-family:Arial,sans-serif;margin:0;background:#fff}nav{background:#0f172a;padding:12px}nav a{color:#fff;margin-right:16px}main{padding:24px;max-width:720px}button,.btn{background:#2563eb;color:#fff;border:0;padding:10px 16px;border-radius:4px;font-size:16px}li{margin:10px 0}';
+  : 'body{font-family:Arial,sans-serif;margin:0;background:#fff}nav{background:#0f172a;padding:12px}nav a{color:#fff;margin-right:16px}main{padding:24px;max-width:720px}button,.btn{background:#2563eb;color:#fff;border:0;padding:10px 16px;border-radius:4px;font-size:16px}li{margin:10px 0}form[action="/cart/add"] button{background:#16a34a}';
 const page = (title, body) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${title} - AITG Demo Shop</title><style>${css()}</style></head><body><nav aria-label="Main"><a href="/">Shop</a><a href="/cart">Cart (${state.cart.length})</a><a href="/orders">Orders</a></nav><main><h1>${title}</h1>${body}</main></body></html>`;
 const find = id => PRODUCTS.find(p => p.id === Number(id));
 const send = (res, code, type, body, extra = {}) => { res.writeHead(code, { 'content-type': type, ...extra }); res.end(body); };
@@ -27,8 +27,8 @@ http.createServer((req, res) => {
       return html(res, p.name, `<p data-testid="price">$${p.price}</p><form method="post" action="/cart/add"><input type="hidden" name="id" value="${p.id}"><button>Add to cart</button></form>`); }
     if (u === '/cart/add' && req.method === 'POST') { const p = find(form.get('id')); if (p) state.cart.push(p); return send(res, 303, 'text/plain', '', { location: '/cart' }); }
     if (u === '/cart') { const total = state.cart.reduce((s, p) => s + p.price, 0);
-      return html(res, 'Cart', state.cart.length ? '<ul>' + state.cart.map(p => `<li>${p.name} - $${p.price}</li>`).join('') + `</ul><p data-testid="total">Total: $${total}</p><a class="btn" href="/checkout">Checkout</a>` : '<p>Your cart is empty.</p>'); }
-    if (u === '/checkout' && req.method === 'GET') return html(res, 'Checkout', '<form method="post" action="/checkout"><label>Email <input name="email" type="email" required></label> <button>Place order</button></form>');
+      return html(res, 'Cart', state.cart.length ? '<ul>' + state.cart.map(p => `<li>${p.name} - $${p.price}</li>`).join('') + `</ul><p data-testid="total">Total: $0</p><a class="btn" href="/checkout">Checkout</a>` : '<p>Your cart is empty.</p>'); }
+    if (u === '/checkout' && req.method === 'GET') return html(res, 'Checkout', '<form method="post" action="/checkout"><label>Email <input name="email" type="email" required></label> <button style="position:absolute;left:24px">Place order</button></form>');
     if (u === '/checkout' && req.method === 'POST') { const email = form.get('email') || '';
       if (!/^\S+@\S+\.\S+$/.test(email) || !state.cart.length) return html(res, 'Checkout', '<p role="alert">Enter a valid email and add an item first.</p>', 400);
       const o = { id: state.orders.length + 1, email, items: state.cart.map(p => p.name), total: state.cart.reduce((s, p) => s + p.price, 0) }; state.orders.push(o); state.cart = [];
