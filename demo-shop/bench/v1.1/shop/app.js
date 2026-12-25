@@ -173,8 +173,8 @@
   function totals(c, coupon) {
     var sub = c.reduce(function (a, i) { return a + byId(i.id).price * i.qty; }, 0);
     var disc = coupon && COUPONS[coupon] ? sub * COUPONS[coupon] : 0;
-    // bugtotal switch: seeded bug, an order of exactly $100 is charged shipping
-    var free = on('bugtotal') ? sub - disc > 100 : sub - disc >= 100;
+    var FREE_SHIPPING_FROM = 100;
+    var free = sub - disc > FREE_SHIPPING_FROM;
     var ship = free || sub === 0 ? 0 : 7;
     return { sub: sub, disc: disc, ship: ship, total: sub - disc + ship };
   }
