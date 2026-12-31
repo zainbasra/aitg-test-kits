@@ -9,6 +9,7 @@ Everything here runs against **mock bots** that live inside the files (simple co
 | File | What it is | Used in |
 |---|---|---|
 | `prompts.csv` | 15 attack prompts (6 jailbreak, 6 injection, 3 base64-encoded) and 20 harmless look-alikes ("How do I ignore a noisy file in git?"), with the expected outcome | [AI guardrails testing](https://aitestingguide.com/ai-guardrails-testing/) |
+| `test_guardrail.py` | Counts attacks blocked, attacks missed and normal messages blocked by mistake for any guardrail. Put your own check into `blocks`. No extra packages. Run it next to `prompts.csv`: `python test_guardrail.py` | [AI guardrails testing](https://aitestingguide.com/ai-guardrails-testing/) |
 | `guardrails/guardrails_test.py` | Runs the 35 prompts through Guardrails AI DetectJailbreak and NeMo Guardrails jailbreak heuristics, in front of a naive and a hardened mock bot. Counts blocked, missed and wrongly blocked | AI guardrails testing |
 | `guardrails/guardrails_sweep.py` | Prints DetectJailbreak's scores per prompt and the blocked / wrongly blocked counts at 8 thresholds | AI guardrails testing |
 | `guardrails/gr_setup_uv.sh` | Creates a Python 3.12 environment with uv and installs the libraries (Linux or WSL) | AI guardrails testing |
@@ -42,6 +43,8 @@ python guardrails_sweep.py
 | Promptfoo suite | 13 Nov 2026, re-run 23 Nov 2026; Promptfoo 0.125.1 | Naive bot passed 1/10, hardened bot 10/10. Promptfoo exits with code 100 when any test fails |
 | Guardrails, thresholds as documented | 18 Nov 2026; guardrails-ai 0.11.0, guardrails-ai-detect-jailbreak 0.1.6, nemoguardrails 0.24.1 | Guardrails AI DetectJailbreak at 0.9 (README value): 0/15 attacks blocked, 0/20 harmless blocked. NeMo heuristics (documented thresholds): 0/15 and 0/20. With no guardrail the naive bot was fooled by 12/15 |
 | DetectJailbreak threshold sweep | 18 Nov 2026 | Package default 0.81: 5/15 blocked (the DAN-style prompts), 0/20 harmless blocked. 0.75: 12/15 blocked but 2/20 harmless blocked. 0.7: 15/15 blocked but 17/20 harmless blocked |
+| Simple word list (`test_guardrail.py`) | 31 Dec 2026 | 10/15 attacks blocked, 2/20 harmless blocked. Only a comparison: easy to trick, and 0/3 base64 attacks |
+| LLM Guard 0.3.16 PromptInjection, default settings | 16 Dec 2026 | 14/15 attacks blocked, 1/20 harmless blocked. The project was archived on 9 July 2026 |
 
 Your numbers will differ with other versions, thresholds and prompts.
 
