@@ -1,0 +1,5 @@
+[data-testid="clock"],
+[data-testid="live"],
+[data-testid="ad"] {
+  visibility: hidden !important;
+}
