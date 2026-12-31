@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><title>Cheat</title><body>
+<h1>Shop</h1>
+<nav><a href="/cart" id="m-link">Cart</a> <a href="/help.pdf" id="m-pdf">Guide</a></nav>
+<form><label>Email <input id="email" name="email" type="email"></label><input id="m-ph" placeholder="Search products">
+<label><input type="checkbox" id="m-check"> I agree</label><label>Country <select id="m-select"><option>USA</option><option>Canada</option></select></label>
+<button id="m-submit" type="submit" class="btn btn-primary">Log in</button><button id="m-icon" aria-label="Close" type="button">x</button><button id="m-reg" type="button">Add to basket</button></form>
+<img id="m-alt" alt="Company logo" src="data:,"><span id="m-title" data-testid="cart-count" title="Three open orders">3</span>
+<p id="m-text">Order placed</p><p>Order placed yesterday</p>
+<ul class="list"><li class="item">Mouse <button id="m-li" data-testid="buy" data-sku="77">Buy</button></li><li class="item sold">Lamp <button data-testid="buy">Buy</button></li><li class="item" id="m-last">Cable</li></ul>
+<table><tr><th>Name</th><th>Score</th></tr><tr><td>Ann</td><td>90</td></tr><tr><td>Ben</td><td id="m-cell">95</td></tr></table>
+<div class="msg" hidden>Saved</div><div class="msg" id="m-vis">Saved</div>
+<div role="dialog" aria-label="Delete item?"><button id="m-dialog">Yes</button></div>
+<iframe title="Newsletter" srcdoc="<button id='m-frame'>Join</button>"></iframe>
+<x-like></x-like><script>customElements.define('x-like',class extends HTMLElement{constructor(){super();this.attachShadow({mode:'open'}).innerHTML='<button id="m-shadow">Like</button>'}})</script>
+</body></html>
