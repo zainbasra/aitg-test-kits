@@ -1,0 +1,6 @@
+{
+  "name": "playwright-interview",
+  "private": true,
+  "scripts": { "test": "playwright test tests" },
+  "devDependencies": { "@playwright/test": "1.66.1" }
+}
