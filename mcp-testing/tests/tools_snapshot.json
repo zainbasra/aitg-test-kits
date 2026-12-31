@@ -4,11 +4,9 @@
     "input_schema": {
       "properties": {
         "body": {
-          "title": "Body",
           "type": "string"
         },
         "title": {
-          "title": "Title",
           "type": "string"
         }
       },
@@ -16,7 +14,6 @@
         "title",
         "body"
       ],
-      "title": "add_noteArguments",
       "type": "object"
     }
   },
@@ -25,14 +22,12 @@
     "input_schema": {
       "properties": {
         "note_id": {
-          "title": "Note Id",
           "type": "integer"
         }
       },
       "required": [
         "note_id"
       ],
-      "title": "delete_noteArguments",
       "type": "object"
     }
   },
@@ -41,14 +36,12 @@
     "input_schema": {
       "properties": {
         "name": {
-          "title": "Name",
           "type": "string"
         }
       },
       "required": [
         "name"
       ],
-      "title": "read_fileArguments",
       "type": "object"
     }
   },
@@ -57,14 +50,12 @@
     "input_schema": {
       "properties": {
         "query": {
-          "title": "Query",
           "type": "string"
         }
       },
       "required": [
         "query"
       ],
-      "title": "search_notesArguments",
       "type": "object"
     }
   }
