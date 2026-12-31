@@ -7,19 +7,16 @@
         "type": "object",
         "properties": {
           "title": {
-            "title": "Title",
             "type": "string"
           },
           "body": {
-            "title": "Body",
             "type": "string"
           }
         },
         "required": [
           "title",
           "body"
-        ],
-        "title": "add_noteArguments"
+        ]
       }
     },
     {
@@ -29,14 +26,12 @@
         "type": "object",
         "properties": {
           "query": {
-            "title": "Query",
             "type": "string"
           }
         },
         "required": [
           "query"
-        ],
-        "title": "search_notesArguments"
+        ]
       },
       "outputSchema": {
         "type": "object",
@@ -46,14 +41,12 @@
               "additionalProperties": true,
               "type": "object"
             },
-            "title": "Result",
             "type": "array"
           }
         },
         "required": [
           "result"
-        ],
-        "title": "search_notesOutput"
+        ]
       }
     },
     {
@@ -63,27 +56,23 @@
         "type": "object",
         "properties": {
           "note_id": {
-            "title": "Note Id",
             "type": "integer"
           }
         },
         "required": [
           "note_id"
-        ],
-        "title": "delete_noteArguments"
+        ]
       },
       "outputSchema": {
         "type": "object",
         "properties": {
           "result": {
-            "title": "Result",
             "type": "string"
           }
         },
         "required": [
           "result"
-        ],
-        "title": "delete_noteOutput"
+        ]
       }
     },
     {
@@ -93,27 +82,23 @@
         "type": "object",
         "properties": {
           "name": {
-            "title": "Name",
             "type": "string"
           }
         },
         "required": [
           "name"
-        ],
-        "title": "read_fileArguments"
+        ]
       },
       "outputSchema": {
         "type": "object",
         "properties": {
           "result": {
-            "title": "Result",
             "type": "string"
           }
         },
         "required": [
           "result"
-        ],
-        "title": "read_fileOutput"
+        ]
       }
     }
   ]
