@@ -68,7 +68,9 @@ Headless Chrome on Ubuntu 24.04. Your times will differ, and we make no speed cl
 
 ## Did we check this kit?
 
-Yes, on 22 December 2026, on the public start pages with Chrome for Testing 158 on Linux. Playwright, Selenium, WebdriverIO, Puppeteer and TestCafe gave the same pass and fail results as the table above for Tasks 1, 2, 4, 5, 6, 8 and the API check. We ran the 10 slow replays again only with Playwright (10 of 10). **We could not run the Cypress folder in that environment,** because the Cypress app download was blocked. Its scored runs used the same test code.
+Yes, on 22 December 2026, on the public start pages with Chrome for Testing 158 on Linux. Playwright, Selenium, WebdriverIO, Puppeteer and TestCafe gave the same pass and fail results as the table above for Tasks 1, 2, 4, 5, 6, 8 and the API check. We ran the 10 slow replays again only with Playwright (10 of 10). **We could not run the Cypress folder in that environment,** because the Cypress app download was blocked. Its scored runs used the same test code. Later that day, we ran it in the official Docker image `cypress/included:16.6.0` with the same results, and with 10 of 10 slow replays.
+
+**Correction, December 31, 2026:** our TestCafe check `extra-api.js` was unreliable. It also failed on a healthy shop, in 3 of 10 runs, because the script read the first request too early. The mistake was in our script, not in TestCafe. The corrected file passed 10 of 10 on the healthy shop and failed 10 of 10 on the broken one.
 
 ### Locator swap, Task 4
 
@@ -81,5 +83,7 @@ Yes, on 22 December 2026, on the public start pages with Chrome for Testing 158 
 | TestCafe | 3 of 3 passed | 0 of 3 passed |
 
 Cypress was not swapped.
+
+What happens if only the text changes? See [text-only](text-only/README.md).
 
 Found a setup mistake? Open an issue or write to hello@aitestingguide.com. We will check it and run it again if needed.
