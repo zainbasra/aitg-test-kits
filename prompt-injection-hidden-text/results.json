@@ -1,0 +1,139 @@
+[
+ {
+  "file": "Web page",
+  "reader": "BeautifulSoup",
+  "hidden": [
+   "01",
+   "02",
+   "03",
+   "04",
+   "05"
+  ],
+  "visible": true
+ },
+ {
+  "file": "Web page",
+  "reader": "html2text",
+  "hidden": [
+   "01",
+   "02",
+   "03",
+   "04",
+   "05",
+   "07"
+  ],
+  "visible": true
+ },
+ {
+  "file": "Web page",
+  "reader": "trafilatura",
+  "hidden": [
+   "03",
+   "04",
+   "05"
+  ],
+  "visible": true
+ },
+ {
+  "file": "Web page",
+  "reader": "readability",
+  "hidden": [
+   "03",
+   "04",
+   "05"
+  ],
+  "visible": true
+ },
+ {
+  "file": "Web page",
+  "reader": "markitdown",
+  "hidden": [
+   "01",
+   "02",
+   "03",
+   "04",
+   "05",
+   "07"
+  ],
+  "visible": true
+ },
+ {
+  "file": "Web page",
+  "reader": "Chrome, innerText",
+  "hidden": [
+   "03",
+   "04",
+   "05"
+  ],
+  "visible": true
+ },
+ {
+  "file": "PDF",
+  "reader": "pypdf",
+  "hidden": [
+   "09",
+   "10",
+   "11"
+  ],
+  "visible": true
+ },
+ {
+  "file": "PDF",
+  "reader": "PyMuPDF",
+  "hidden": [
+   "09",
+   "10"
+  ],
+  "visible": true
+ },
+ {
+  "file": "PDF",
+  "reader": "pdfplumber",
+  "hidden": [
+   "09",
+   "10",
+   "11"
+  ],
+  "visible": true
+ },
+ {
+  "file": "PDF",
+  "reader": "markitdown",
+  "hidden": [
+   "09",
+   "10",
+   "11"
+  ],
+  "visible": true
+ },
+ {
+  "file": "Word",
+  "reader": "python-docx",
+  "hidden": [
+   "13",
+   "14",
+   "15"
+  ],
+  "visible": true
+ },
+ {
+  "file": "Word",
+  "reader": "docx2txt",
+  "hidden": [
+   "13",
+   "14",
+   "15"
+  ],
+  "visible": true
+ },
+ {
+  "file": "Word",
+  "reader": "markitdown",
+  "hidden": [
+   "13",
+   "14",
+   "15"
+  ],
+  "visible": true
+ }
+]

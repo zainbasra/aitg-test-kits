@@ -1,0 +1,13 @@
+beautifulsoup4==4.15.0
+lxml
+trafilatura==2.4.0
+markitdown[pdf,docx]==0.1.10
+pypdf==7.4.2
+pymupdf==2.3
+pdfplumber==0.11.11
+python-docx==1.2.0
+html2text==2025.4.15
+readability-lxml==0.9
+docx2txt==0.10
+reportlab==5.2.0
+playwright==1.60.0
