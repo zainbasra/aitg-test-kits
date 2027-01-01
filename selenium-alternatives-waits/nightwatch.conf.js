@@ -1,0 +1,1 @@
+module.exports={src_folders:['nightwatch.js'],test_settings:{default:{webdriver:{start_process:true,server_path:process.env.DRIVER},desiredCapabilities:{browserName:'chrome','goog:chromeOptions':{binary:process.env.CHROME,args:['--headless=new','--no-sandbox']}}}}};

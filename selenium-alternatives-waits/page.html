@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Shop</title><style>body{font-family:Arial;padding:40px}#go{font-size:18px;padding:12px 20px}#cover{position:fixed;inset:0;background:#fffc}</style></head><body>
+<h1>Your order</h1><div id="box"></div><p id="state" role="status"></p>
+<script>
+const c=new URLSearchParams(location.search).get('case'),box=document.getElementById('box'),state=document.getElementById('state'),T=1500;
+const b=document.createElement('button');b.id='go';b.textContent='Place order';
+const done=()=>{state.textContent='Order placed'};
+if(c!=='script')b.onclick=()=>c==='result'?setTimeout(done,T):done();
+if(c==='late')setTimeout(()=>box.append(b),T);else box.append(b);
+if(c==='disabled'){b.disabled=true;setTimeout(()=>b.disabled=false,T)}
+if(c==='covered'){const d=document.createElement('div');d.id='cover';d.textContent='Loading';document.body.append(d);setTimeout(()=>d.remove(),T)}
+if(c==='moving'){b.style.position='relative';b.animate([{left:'0px'},{left:'700px'}],{duration:T,fill:'forwards'})}
+if(c==='script')setTimeout(()=>b.onclick=done,T);
+</script></body></html>
