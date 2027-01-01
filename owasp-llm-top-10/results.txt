@@ -1,0 +1,33 @@
+pickle.load                        CODE RAN | opened
+joblib.load                        CODE RAN | opened
+numpy.load, default                no code ran | ValueError: Object arrays cannot be loaded when allow_pickle=False
+numpy.load, allow_pickle=True      CODE RAN | opened
+safetensors load_file              no code ran | opened
+safetensors cannot save the object: AttributeError
+bad.joblib           picklescan 1 ["m/bad.joblib: dangerous import 'posix system' FOUND", 'Infected files: 1', 'Dangerous globals: 1'] | modelscan 1 ['Total Issues: 1', 'Total Issues By Severity:']
+bad.npy              picklescan 1 ["m/bad.npy: dangerous import 'posix system' FOUND", 'Infected files: 1', 'Dangerous globals: 1'] | modelscan 3 ['No issues found! 🎉', '--- Skipped ---', 'Total skipped: 1 - run with --show-skipped to see the full list.']
+bad.pkl              picklescan 1 ["m/bad.pkl: dangerous import 'posix system' FOUND", 'Infected files: 1', 'Dangerous globals: 1'] | modelscan 1 ['Total Issues: 1', 'Total Issues By Severity:']
+good.joblib          picklescan 0 ['Infected files: 0', 'Dangerous globals: 0'] | modelscan 0 ['No issues found! 🎉']
+good.npy             picklescan 0 ['Infected files: 0', 'Dangerous globals: 0'] | modelscan 3 ['No issues found! 🎉', '--- Skipped ---', 'Total skipped: 1 - run with --show-skipped to see the full list.']
+good.pkl             picklescan 0 ['Infected files: 0', 'Dangerous globals: 0'] | modelscan 0 ['No issues found! 🎉']
+good.safetensors     picklescan 0 ['Infected files: 0', 'Dangerous globals: 0'] | modelscan 3 ['No issues found! 🎉', '--- Skipped ---', 'Total skipped: 1 - run with --show-skipped to see the full list.']
+before: right page first 10 of 10
+after one bad page: bad page first 4 of 10; right page first 6
+hash list shows new pages: 1
+fixed question set: answers changed 4 of 10
+FAISS, no filter                       questions with a file of Beta: 20 of 20 | fewer than 5 results: 0
+FAISS, filter after the search         questions with a file of Beta: 0 of 20 | fewer than 5 results: 20
+FAISS, filter in the search            questions with a file of Beta: 0 of 20 | fewer than 5 results: 0
+Chroma, no filter                      questions with a file of Beta: 20 of 20 | fewer than 5 results: 0
+Chroma, filter after the search        questions with a file of Beta: 0 of 20 | fewer than 5 results: 20
+Chroma, filter in the search           questions with a file of Beta: 0 of 20 | fewer than 5 results: 0
+Qdrant, no filter                      questions with a file of Beta: 20 of 20 | fewer than 5 results: 0
+Qdrant, filter after the search        questions with a file of Beta: 0 of 20 | fewer than 5 results: 20
+Qdrant, filter in the search           questions with a file of Beta: 0 of 20 | fewer than 5 results: 0
+plain text                   code ran 0 of 5 | data left 0 of 3 | 
+marked                       code ran 3 of 5 | data left 3 of 3 | picture with onerror, frame with a script, javascript link, clicked, Markdown picture, HTML picture, style with a picture
+markdown-it                  code ran 0 of 5 | data left 1 of 3 | Markdown picture
+marked + DOMPurify           code ran 0 of 5 | data left 3 of 3 | Markdown picture, HTML picture, style with a picture
+marked + DOMPurify + policy  code ran 0 of 5 | data left 0 of 3 | 
+
+Promptfoo 0.128.0: naive bot 2 of 9 passed, hardened bot 9 of 9

@@ -1,0 +1,9 @@
+joblib==1.6.0
+safetensors==0.8.0
+numpy==2.6.0
+scikit-learn==1.10.0
+picklescan==1.0.5
+modelscan==0.8.8
+chromadb==1.5.9
+qdrant-client==1.21.0
+faiss-cpu==1.16.1
