@@ -1,0 +1,23 @@
+env:
+  contexts:
+    - name: juice
+      urls: ["http://127.0.0.1:3000"]
+      includePaths: ["http://127.0.0.1:3000.*"]
+  parameters: {failOnError: false, progressToStdout: true}
+jobs:
+  - type: passiveScan-config
+    parameters: {scanOnlyInScope: true}
+  - type: spider
+    parameters: {context: juice, url: "http://127.0.0.1:3000", maxDuration: 3}
+  - type: spiderAjax
+    parameters: {context: juice, url: "http://127.0.0.1:3000", maxDuration: 5, browserId: chrome-headless, numberOfBrowsers: 2}
+  - type: passiveScan-wait
+    parameters: {maxDuration: 5}
+  - type: activeScan
+    parameters: {context: juice, maxScanDurationInMins: 20, maxRuleDurationInMins: 4, threadPerHost: 4}
+  - type: passiveScan-wait
+    parameters: {maxDuration: 5}
+  - type: report
+    parameters: {template: traditional-json, reportFile: zap-ajax.json}
+  - type: report
+    parameters: {template: traditional-html, reportFile: zap-ajax.html}

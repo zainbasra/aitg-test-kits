@@ -1,0 +1,11 @@
+date,tool,version,setting,runs,login_hole,search_hole,proof,time
+2026-11-17,ZAP,2.17.0,normal crawl (zap-full-scan.py -m 3),1,no,no,-,14 min
+2026-12-15,ZAP,2.17.1,browser crawl,1,no,yes,alarm only,not measured as a whole
+2026-12-22,ZAP,2.17.1,normal crawl,2,no,no,-,3m06s and 3m06s
+2026-12-22,ZAP,2.17.1,browser crawl,2,no,yes,alarm only,5m11s and 6m01s
+2026-12-22,ZAP,2.17.1,given the two addresses,2,yes,yes,alarm only,33s and 29s
+2027-01-02,ZAP,2.17.1,given the two addresses,2,yes,yes,alarm only,36s and 38s
+2026-11-17,Strix,1.7.0,open task and free model,1,not complete,not complete,stopped by the free limit with exit code 0,12 min
+2026-11-18,Strix,1.7.0,sent to the two places and free model,1,yes,yes,logged in as admin and listed all products,2.5 min
+2026-12-15,CAI,0.5.10,llama3.2:3b,1,no,no,crashed at the first command,3 min
+2026-12-16,CAI,0.5.10,qwen2.5:7b,1,no,no,32 of 38 commands failed,5.5 min
