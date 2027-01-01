@@ -1,0 +1,30 @@
+part,case,0.127.0,0.128.0,changed
+check,starts-with number,fail,pass,yes
+check,contains-json broken,pass,fail,yes
+check,contains-json two blocks one broken,pass,pass,no
+check,is-sql comment only,pass,fail,yes
+check,is-sql semicolon,pass,fail,yes
+check,is-sql empty,fail,fail,no
+check,contains-sql prose,fail,fail,no
+check,is-sql backtick,fail,pass,yes
+check,contains-html in code,fail,fail,no
+check,is-refusal Chinese text,fail,fail,no
+check,word-count bad range,fail,fail,no
+check,not-bleu at threshold,fail,fail,no
+check,bleu multi reference,fail,fail,no
+check,levenshtein 6 edits no threshold,fail,fail,no
+check,js score as text,fail,fail,no
+check,js NaN score,fail,fail,no
+check,not javascript reason,fail,fail,no
+check,"CSV levenshtein, 8 edits, no limit",fail,fail,no
+check,"CSV levenshtein, 1 edit, no limit",fail,pass,yes
+address,openai:gpt-6-luna,responses,responses,no
+address,openai:gpt-5-mini,chat,responses,yes
+address,openai:gpt-4.1,chat,responses,yes
+address,openai:gpt-4.1-mini,chat,responses,yes
+address,openai:gpt-4o-mini,chat,responses,yes
+address,openai:chat:gpt-4.1-mini,chat,chat,no
+address,openai:some-new-model,chat,responses,yes
+address,"openai:gpt-4.1-mini with seed, stop, response_format",chat,chat,no
+cache,requests in the first run with 0.128.0 after 0.127.0,,2 of 2,
+cache,requests in the second run with 0.128.0,,0 of 2,

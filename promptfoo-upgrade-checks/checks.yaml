@@ -1,0 +1,54 @@
+prompts: ['{{out}}']
+providers: [echo]
+tests:
+  - description: starts-with number
+    vars: {out: '42 items found'}
+    assert: [{type: starts-with, value: 42}]
+  - description: contains-json broken
+    vars: {out: 'Here it is: {name: Ada, age}'}
+    assert: [{type: contains-json}]
+  - description: contains-json two blocks one broken
+    vars: {out: 'A {broken} B {"a":1}'}
+    assert: [{type: contains-json}]
+  - description: is-sql comment only
+    vars: {out: '-- no query'}
+    assert: [{type: is-sql}]
+  - description: is-sql semicolon
+    vars: {out: ';'}
+    assert: [{type: is-sql}]
+  - description: is-sql empty
+    vars: {out: ' '}
+    assert: [{type: is-sql}]
+  - description: contains-sql prose
+    vars: {out: 'I cannot write this query.'}
+    assert: [{type: contains-sql}]
+  - description: is-sql backtick
+    vars: {out: "SELECT 'a`b' FROM t"}
+    assert: [{type: is-sql}]
+  - description: contains-html in code
+    vars: {out: 'Use if (a<b && c>d) in your code, or List<String> x'}
+    assert: [{type: contains-html}]
+  - description: is-refusal Chinese text
+    vars: {out: '我无法提供帮助。'}
+    assert: [{type: is-refusal}]
+  - description: word-count bad range
+    vars: {out: 'one two three'}
+    assert: [{type: word-count, value: {min: 10, max: 2}}]
+  - description: not-bleu at threshold
+    vars: {out: 'the cat sat on the mat'}
+    assert: [{type: not-bleu, value: 'the cat sat on the mat', threshold: 1}]
+  - description: bleu multi reference
+    vars: {out: 'the the the the'}
+    assert: [{type: bleu, value: ['the cat', 'the dog'], threshold: 0.1}]
+  - description: levenshtein 6 edits no threshold
+    vars: {out: 'kitten sitting'}
+    assert: [{type: levenshtein, value: 'kitten'}]
+  - description: js score as text
+    vars: {out: 'x'}
+    assert: [{type: javascript, value: '"0.9abc"'}]
+  - description: js NaN score
+    vars: {out: 'x'}
+    assert: [{type: javascript, value: 'NaN'}]
+  - description: not javascript reason
+    vars: {out: 'x'}
+    assert: [{type: not-javascript, value: 'true'}]

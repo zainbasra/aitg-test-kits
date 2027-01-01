@@ -1,0 +1,3 @@
+prompts: ['What is the capital of France?']
+providers: [openai:gpt-4.1-mini, openai:chat:gpt-4.1-mini]
+tests: [{assert: [{type: contains, value: Paris}]}]

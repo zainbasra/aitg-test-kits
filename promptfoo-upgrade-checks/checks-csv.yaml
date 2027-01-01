@@ -1,0 +1,3 @@
+prompts: ['{{out}}']
+providers: [echo]
+tests: file://checks-csv.csv
