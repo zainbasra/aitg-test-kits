@@ -1,0 +1,47 @@
+{
+  "openapi": "3.0.3",
+  "info": { "title": "AITG bench items API", "version": "1.0.0" },
+  "servers": [{ "url": "http://127.0.0.1:8081" }],
+  "components": {
+    "securitySchemes": { "bearer": { "type": "http", "scheme": "bearer" } },
+    "schemas": {
+      "Item": { "type": "object", "required": ["id", "name", "price"], "additionalProperties": false,
+        "properties": { "id": { "type": "integer" }, "name": { "type": "string", "minLength": 1, "maxLength": 50 }, "price": { "type": "number", "minimum": 0 } } },
+      "NewItem": { "type": "object", "required": ["name", "price"],
+        "properties": { "name": { "type": "string", "minLength": 1, "maxLength": 50 }, "price": { "type": "number", "minimum": 0 } } },
+      "Error": { "type": "object", "required": ["error"], "properties": { "error": { "type": "string" } } }
+    }
+  },
+  "security": [{ "bearer": [] }],
+  "paths": {
+    "/items": {
+      "get": { "operationId": "listItems", "responses": {
+        "200": { "description": "list", "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Item" } } } } },
+        "401": { "description": "no auth", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } } } } },
+      "post": { "operationId": "createItem",
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/NewItem" } } } },
+        "responses": {
+          "201": { "description": "created", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Item" } } } },
+          "400": { "description": "invalid", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } } },
+          "401": { "description": "no auth", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } } } } }
+    },
+    "/items/{id}": {
+      "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+      "get": { "operationId": "getItem", "responses": {
+        "200": { "description": "one", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Item" } } } },
+        "404": { "description": "missing", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } } },
+        "401": { "description": "no auth", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } } } } },
+      "put": { "operationId": "updateItem",
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/NewItem" } } } },
+        "responses": {
+          "200": { "description": "updated", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Item" } } } },
+          "400": { "description": "invalid", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } } },
+          "404": { "description": "missing", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } } },
+          "401": { "description": "no auth", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } } } } },
+      "delete": { "operationId": "deleteItem", "responses": {
+        "204": { "description": "deleted" },
+        "404": { "description": "missing", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } } },
+        "401": { "description": "no auth", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } } } } }
+    }
+  }
+}
