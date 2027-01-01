@@ -1,0 +1,1 @@
+{"name":"playwright-vs-puppeteer","private":true,"scripts":{"shop":"node server.js","traps":"node traps.js"},"dependencies":{"playwright":"1.66.1","puppeteer":"26.3.0"}}

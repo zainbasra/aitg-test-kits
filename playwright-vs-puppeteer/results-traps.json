@@ -1,0 +1,815 @@
+[
+ {
+  "run": 1,
+  "t": "control",
+  "n": "pwLocator",
+  "res": "right",
+  "hits": [
+   "right"
+  ],
+  "ms": 125,
+  "err": ""
+ },
+ {
+  "run": 1,
+  "t": "control",
+  "n": "ppLocator",
+  "res": "right",
+  "hits": [
+   "right"
+  ],
+  "ms": 109,
+  "err": ""
+ },
+ {
+  "run": 1,
+  "t": "control",
+  "n": "ppClick",
+  "res": "right",
+  "hits": [
+   "right"
+  ],
+  "ms": 41,
+  "err": ""
+ },
+ {
+  "run": 1,
+  "t": "late",
+  "n": "pwLocator",
+  "res": "right",
+  "hits": [
+   "right"
+  ],
+  "ms": 1344,
+  "err": ""
+ },
+ {
+  "run": 1,
+  "t": "late",
+  "n": "ppLocator",
+  "res": "right",
+  "hits": [
+   "right"
+  ],
+  "ms": 1041,
+  "err": ""
+ },
+ {
+  "run": 1,
+  "t": "late",
+  "n": "ppClick",
+  "res": "error",
+  "hits": [],
+  "ms": 18,
+  "err": "No element found for selector: button.buy"
+ },
+ {
+  "run": 1,
+  "t": "disabled",
+  "n": "pwLocator",
+  "res": "right",
+  "hits": [
+   "right"
+  ],
+  "ms": 1398,
+  "err": ""
+ },
+ {
+  "run": 1,
+  "t": "disabled",
+  "n": "ppLocator",
+  "res": "right",
+  "hits": [
+   "right"
+  ],
+  "ms": 1022,
+  "err": ""
+ },
+ {
+  "run": 1,
+  "t": "disabled",
+  "n": "ppClick",
+  "res": "silent",
+  "hits": [],
+  "ms": 37,
+  "err": ""
+ },
+ {
+  "run": 1,
+  "t": "moving",
+  "n": "pwLocator",
+  "res": "right",
+  "hits": [
+   "right"
+  ],
+  "ms": 1475,
+  "err": ""
+ },
+ {
+  "run": 1,
+  "t": "moving",
+  "n": "ppLocator",
+  "res": "right",
+  "hits": [
+   "right"
+  ],
+  "ms": 1124,
+  "err": ""
+ },
+ {
+  "run": 1,
+  "t": "moving",
+  "n": "ppClick",
+  "res": "right",
+  "hits": [
+   "right"
+  ],
+  "ms": 49,
+  "err": ""
+ },
+ {
+  "run": 1,
+  "t": "covered",
+  "n": "pwLocator",
+  "res": "right",
+  "hits": [
+   "right"
+  ],
+  "ms": 1397,
+  "err": ""
+ },
+ {
+  "run": 1,
+  "t": "covered",
+  "n": "ppLocator",
+  "res": "right",
+  "hits": [
+   "right"
+  ],
+  "ms": 1111,
+  "err": ""
+ },
+ {
+  "run": 1,
+  "t": "covered",
+  "n": "ppClick",
+  "res": "error",
+  "hits": [],
+  "ms": 50,
+  "err": "Node is covered by <div#o> at the click point"
+ },
+ {
+  "run": 1,
+  "t": "banner",
+  "n": "pwLocator",
+  "res": "error",
+  "hits": [],
+  "ms": 3004,
+  "err": "locator.click: Timeout 3000ms exceeded.\nCall log:\n  - waiting for locator('button.buy')\n    - locator resolved to <button class=\"buy\">Buy</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <div id=\"o\">Cookies</div> intercepts pointer ev"
+ },
+ {
+  "run": 1,
+  "t": "banner",
+  "n": "ppLocator",
+  "res": "error",
+  "hits": [],
+  "ms": 3000,
+  "err": "Timed out after waiting 3000ms / Locator.click"
+ },
+ {
+  "run": 1,
+  "t": "banner",
+  "n": "ppClick",
+  "res": "error",
+  "hits": [],
+  "ms": 36,
+  "err": "Node is covered by <div#o> at the click point"
+ },
+ {
+  "run": 1,
+  "t": "two",
+  "n": "pwLocator",
+  "res": "error",
+  "hits": [],
+  "ms": 58,
+  "err": "locator.click: Error: strict mode violation: locator('button.buy') resolved to 2 elements:\n    1) <button class=\"buy\">Buy the old model</button> aka getByRole('button', { name: 'Buy the old model' })\n    2) <button class=\"buy\">Buy the new model</button> aka getByRole('button', { name: 'Buy the new model' })\n\nCall log:\n  - waiting for locator('button.buy')\n"
+ },
+ {
+  "run": 1,
+  "t": "two",
+  "n": "ppLocator",
+  "res": "silent",
+  "hits": [
+   "wrong"
+  ],
+  "ms": 71,
+  "err": ""
+ },
+ {
+  "run": 1,
+  "t": "two",
+  "n": "ppClick",
+  "res": "silent",
+  "hits": [
+   "wrong"
+  ],
+  "ms": 44,
+  "err": ""
+ },
+ {
+  "run": 1,
+  "t": "hidden",
+  "n": "pwLocator",
+  "res": "error",
+  "hits": [],
+  "ms": 52,
+  "err": "locator.click: Error: strict mode violation: locator('button.buy') resolved to 2 elements:\n    1) <button class=\"buy\">Buy</button> aka getByText('Buy').first()\n    2) <button class=\"buy\">Buy</button> aka getByRole('button', { name: 'Buy' })\n\nCall log:\n  - waiting for locator('button.buy')\n"
+ },
+ {
+  "run": 1,
+  "t": "hidden",
+  "n": "ppLocator",
+  "res": "error",
+  "hits": [],
+  "ms": 3001,
+  "err": "Timed out after waiting 3000ms / Locator.click"
+ },
+ {
+  "run": 1,
+  "t": "hidden",
+  "n": "ppClick",
+  "res": "error",
+  "hits": [],
+  "ms": 39,
+  "err": "Node is either not clickable or not an Element"
+ },
+ {
+  "run": 1,
+  "t": "dead",
+  "n": "pwLocator",
+  "res": "silent",
+  "hits": [],
+  "ms": 57,
+  "err": ""
+ },
+ {
+  "run": 1,
+  "t": "dead",
+  "n": "ppLocator",
+  "res": "silent",
+  "hits": [],
+  "ms": 65,
+  "err": ""
+ },
+ {
+  "run": 1,
+  "t": "dead",
+  "n": "ppClick",
+  "res": "silent",
+  "hits": [],
+  "ms": 42,
+  "err": ""
+ },
+ {
+  "run": 2,
+  "t": "control",
+  "n": "pwLocator",
+  "res": "right",
+  "hits": [
+   "right"
+  ],
+  "ms": 67,
+  "err": ""
+ },
+ {
+  "run": 2,
+  "t": "control",
+  "n": "ppLocator",
+  "res": "right",
+  "hits": [
+   "right"
+  ],
+  "ms": 63,
+  "err": ""
+ },
+ {
+  "run": 2,
+  "t": "control",
+  "n": "ppClick",
+  "res": "right",
+  "hits": [
+   "right"
+  ],
+  "ms": 36,
+  "err": ""
+ },
+ {
+  "run": 2,
+  "t": "late",
+  "n": "pwLocator",
+  "res": "right",
+  "hits": [
+   "right"
+  ],
+  "ms": 1347,
+  "err": ""
+ },
+ {
+  "run": 2,
+  "t": "late",
+  "n": "ppLocator",
+  "res": "right",
+  "hits": [
+   "right"
+  ],
+  "ms": 1050,
+  "err": ""
+ },
+ {
+  "run": 2,
+  "t": "late",
+  "n": "ppClick",
+  "res": "error",
+  "hits": [],
+  "ms": 15,
+  "err": "No element found for selector: button.buy"
+ },
+ {
+  "run": 2,
+  "t": "disabled",
+  "n": "pwLocator",
+  "res": "right",
+  "hits": [
+   "right"
+  ],
+  "ms": 1385,
+  "err": ""
+ },
+ {
+  "run": 2,
+  "t": "disabled",
+  "n": "ppLocator",
+  "res": "right",
+  "hits": [
+   "right"
+  ],
+  "ms": 1030,
+  "err": ""
+ },
+ {
+  "run": 2,
+  "t": "disabled",
+  "n": "ppClick",
+  "res": "silent",
+  "hits": [],
+  "ms": 42,
+  "err": ""
+ },
+ {
+  "run": 2,
+  "t": "moving",
+  "n": "pwLocator",
+  "res": "right",
+  "hits": [
+   "right"
+  ],
+  "ms": 1488,
+  "err": ""
+ },
+ {
+  "run": 2,
+  "t": "moving",
+  "n": "ppLocator",
+  "res": "right",
+  "hits": [
+   "right"
+  ],
+  "ms": 1117,
+  "err": ""
+ },
+ {
+  "run": 2,
+  "t": "moving",
+  "n": "ppClick",
+  "res": "right",
+  "hits": [
+   "right"
+  ],
+  "ms": 44,
+  "err": ""
+ },
+ {
+  "run": 2,
+  "t": "covered",
+  "n": "pwLocator",
+  "res": "right",
+  "hits": [
+   "right"
+  ],
+  "ms": 1395,
+  "err": ""
+ },
+ {
+  "run": 2,
+  "t": "covered",
+  "n": "ppLocator",
+  "res": "right",
+  "hits": [
+   "right"
+  ],
+  "ms": 1047,
+  "err": ""
+ },
+ {
+  "run": 2,
+  "t": "covered",
+  "n": "ppClick",
+  "res": "error",
+  "hits": [],
+  "ms": 33,
+  "err": "Node is covered by <div#o> at the click point"
+ },
+ {
+  "run": 2,
+  "t": "banner",
+  "n": "pwLocator",
+  "res": "error",
+  "hits": [],
+  "ms": 3002,
+  "err": "locator.click: Timeout 3000ms exceeded.\nCall log:\n  - waiting for locator('button.buy')\n    - locator resolved to <button class=\"buy\">Buy</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <div id=\"o\">Cookies</div> intercepts pointer ev"
+ },
+ {
+  "run": 2,
+  "t": "banner",
+  "n": "ppLocator",
+  "res": "error",
+  "hits": [],
+  "ms": 3001,
+  "err": "Timed out after waiting 3000ms / Locator.click"
+ },
+ {
+  "run": 2,
+  "t": "banner",
+  "n": "ppClick",
+  "res": "error",
+  "hits": [],
+  "ms": 46,
+  "err": "Node is covered by <div#o> at the click point"
+ },
+ {
+  "run": 2,
+  "t": "two",
+  "n": "pwLocator",
+  "res": "error",
+  "hits": [],
+  "ms": 40,
+  "err": "locator.click: Error: strict mode violation: locator('button.buy') resolved to 2 elements:\n    1) <button class=\"buy\">Buy the old model</button> aka getByRole('button', { name: 'Buy the old model' })\n    2) <button class=\"buy\">Buy the new model</button> aka getByRole('button', { name: 'Buy the new model' })\n\nCall log:\n  - waiting for locator('button.buy')\n"
+ },
+ {
+  "run": 2,
+  "t": "two",
+  "n": "ppLocator",
+  "res": "silent",
+  "hits": [
+   "wrong"
+  ],
+  "ms": 69,
+  "err": ""
+ },
+ {
+  "run": 2,
+  "t": "two",
+  "n": "ppClick",
+  "res": "silent",
+  "hits": [
+   "wrong"
+  ],
+  "ms": 44,
+  "err": ""
+ },
+ {
+  "run": 2,
+  "t": "hidden",
+  "n": "pwLocator",
+  "res": "error",
+  "hits": [],
+  "ms": 40,
+  "err": "locator.click: Error: strict mode violation: locator('button.buy') resolved to 2 elements:\n    1) <button class=\"buy\">Buy</button> aka getByText('Buy').first()\n    2) <button class=\"buy\">Buy</button> aka getByRole('button', { name: 'Buy' })\n\nCall log:\n  - waiting for locator('button.buy')\n"
+ },
+ {
+  "run": 2,
+  "t": "hidden",
+  "n": "ppLocator",
+  "res": "error",
+  "hits": [],
+  "ms": 3000,
+  "err": "Timed out after waiting 3000ms / Locator.click"
+ },
+ {
+  "run": 2,
+  "t": "hidden",
+  "n": "ppClick",
+  "res": "error",
+  "hits": [],
+  "ms": 46,
+  "err": "Node is either not clickable or not an Element"
+ },
+ {
+  "run": 2,
+  "t": "dead",
+  "n": "pwLocator",
+  "res": "silent",
+  "hits": [],
+  "ms": 58,
+  "err": ""
+ },
+ {
+  "run": 2,
+  "t": "dead",
+  "n": "ppLocator",
+  "res": "silent",
+  "hits": [],
+  "ms": 83,
+  "err": ""
+ },
+ {
+  "run": 2,
+  "t": "dead",
+  "n": "ppClick",
+  "res": "silent",
+  "hits": [],
+  "ms": 39,
+  "err": ""
+ },
+ {
+  "run": 3,
+  "t": "control",
+  "n": "pwLocator",
+  "res": "right",
+  "hits": [
+   "right"
+  ],
+  "ms": 68,
+  "err": ""
+ },
+ {
+  "run": 3,
+  "t": "control",
+  "n": "ppLocator",
+  "res": "right",
+  "hits": [
+   "right"
+  ],
+  "ms": 71,
+  "err": ""
+ },
+ {
+  "run": 3,
+  "t": "control",
+  "n": "ppClick",
+  "res": "right",
+  "hits": [
+   "right"
+  ],
+  "ms": 42,
+  "err": ""
+ },
+ {
+  "run": 3,
+  "t": "late",
+  "n": "pwLocator",
+  "res": "right",
+  "hits": [
+   "right"
+  ],
+  "ms": 1345,
+  "err": ""
+ },
+ {
+  "run": 3,
+  "t": "late",
+  "n": "ppLocator",
+  "res": "right",
+  "hits": [
+   "right"
+  ],
+  "ms": 1041,
+  "err": ""
+ },
+ {
+  "run": 3,
+  "t": "late",
+  "n": "ppClick",
+  "res": "error",
+  "hits": [],
+  "ms": 18,
+  "err": "No element found for selector: button.buy"
+ },
+ {
+  "run": 3,
+  "t": "disabled",
+  "n": "pwLocator",
+  "res": "right",
+  "hits": [
+   "right"
+  ],
+  "ms": 1388,
+  "err": ""
+ },
+ {
+  "run": 3,
+  "t": "disabled",
+  "n": "ppLocator",
+  "res": "right",
+  "hits": [
+   "right"
+  ],
+  "ms": 1011,
+  "err": ""
+ },
+ {
+  "run": 3,
+  "t": "disabled",
+  "n": "ppClick",
+  "res": "silent",
+  "hits": [],
+  "ms": 35,
+  "err": ""
+ },
+ {
+  "run": 3,
+  "t": "moving",
+  "n": "pwLocator",
+  "res": "right",
+  "hits": [
+   "right"
+  ],
+  "ms": 1469,
+  "err": ""
+ },
+ {
+  "run": 3,
+  "t": "moving",
+  "n": "ppLocator",
+  "res": "right",
+  "hits": [
+   "right"
+  ],
+  "ms": 1132,
+  "err": ""
+ },
+ {
+  "run": 3,
+  "t": "moving",
+  "n": "ppClick",
+  "res": "right",
+  "hits": [
+   "right"
+  ],
+  "ms": 56,
+  "err": ""
+ },
+ {
+  "run": 3,
+  "t": "covered",
+  "n": "pwLocator",
+  "res": "right",
+  "hits": [
+   "right"
+  ],
+  "ms": 1400,
+  "err": ""
+ },
+ {
+  "run": 3,
+  "t": "covered",
+  "n": "ppLocator",
+  "res": "right",
+  "hits": [
+   "right"
+  ],
+  "ms": 1042,
+  "err": ""
+ },
+ {
+  "run": 3,
+  "t": "covered",
+  "n": "ppClick",
+  "res": "error",
+  "hits": [],
+  "ms": 31,
+  "err": "Node is covered by <div#o> at the click point"
+ },
+ {
+  "run": 3,
+  "t": "banner",
+  "n": "pwLocator",
+  "res": "error",
+  "hits": [],
+  "ms": 3002,
+  "err": "locator.click: Timeout 3000ms exceeded.\nCall log:\n  - waiting for locator('button.buy')\n    - locator resolved to <button class=\"buy\">Buy</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <div id=\"o\">Cookies</div> intercepts pointer ev"
+ },
+ {
+  "run": 3,
+  "t": "banner",
+  "n": "ppLocator",
+  "res": "error",
+  "hits": [],
+  "ms": 3000,
+  "err": "Timed out after waiting 3000ms / Locator.click"
+ },
+ {
+  "run": 3,
+  "t": "banner",
+  "n": "ppClick",
+  "res": "error",
+  "hits": [],
+  "ms": 37,
+  "err": "Node is covered by <div#o> at the click point"
+ },
+ {
+  "run": 3,
+  "t": "two",
+  "n": "pwLocator",
+  "res": "error",
+  "hits": [],
+  "ms": 39,
+  "err": "locator.click: Error: strict mode violation: locator('button.buy') resolved to 2 elements:\n    1) <button class=\"buy\">Buy the old model</button> aka getByRole('button', { name: 'Buy the old model' })\n    2) <button class=\"buy\">Buy the new model</button> aka getByRole('button', { name: 'Buy the new model' })\n\nCall log:\n  - waiting for locator('button.buy')\n"
+ },
+ {
+  "run": 3,
+  "t": "two",
+  "n": "ppLocator",
+  "res": "silent",
+  "hits": [
+   "wrong"
+  ],
+  "ms": 63,
+  "err": ""
+ },
+ {
+  "run": 3,
+  "t": "two",
+  "n": "ppClick",
+  "res": "silent",
+  "hits": [
+   "wrong"
+  ],
+  "ms": 36,
+  "err": ""
+ },
+ {
+  "run": 3,
+  "t": "hidden",
+  "n": "pwLocator",
+  "res": "error",
+  "hits": [],
+  "ms": 39,
+  "err": "locator.click: Error: strict mode violation: locator('button.buy') resolved to 2 elements:\n    1) <button class=\"buy\">Buy</button> aka getByText('Buy').first()\n    2) <button class=\"buy\">Buy</button> aka getByRole('button', { name: 'Buy' })\n\nCall log:\n  - waiting for locator('button.buy')\n"
+ },
+ {
+  "run": 3,
+  "t": "hidden",
+  "n": "ppLocator",
+  "res": "error",
+  "hits": [],
+  "ms": 3001,
+  "err": "Timed out after waiting 3000ms / Locator.click"
+ },
+ {
+  "run": 3,
+  "t": "hidden",
+  "n": "ppClick",
+  "res": "error",
+  "hits": [],
+  "ms": 42,
+  "err": "Node is either not clickable or not an Element"
+ },
+ {
+  "run": 3,
+  "t": "dead",
+  "n": "pwLocator",
+  "res": "silent",
+  "hits": [],
+  "ms": 95,
+  "err": ""
+ },
+ {
+  "run": 3,
+  "t": "dead",
+  "n": "ppLocator",
+  "res": "silent",
+  "hits": [],
+  "ms": 68,
+  "err": ""
+ },
+ {
+  "run": 3,
+  "t": "dead",
+  "n": "ppClick",
+  "res": "silent",
+  "hits": [],
+  "ms": 34,
+  "err": ""
+ }
+]

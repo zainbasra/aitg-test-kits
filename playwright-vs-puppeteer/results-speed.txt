@@ -1,0 +1,12 @@
+0 {"tool":"pw","start":756,"read50":3563,"shot20":4564,"shot":368675,"pdf20":648,"pdf":18582,"mem":727,"procs":18,"ver":"158.0.8127.88"}
+0 {"tool":"pp","start":830,"read50":7999,"shot20":4618,"shot":368675,"pdf20":1314,"pdf":152338,"mem":617,"procs":19,"ver":"Chrome/158.0.8127.88"}
+1 {"tool":"pp","start":795,"read50":7518,"shot20":4621,"shot":368675,"pdf20":1279,"pdf":152338,"mem":615,"procs":19,"ver":"Chrome/158.0.8127.88"}
+1 {"tool":"pw","start":775,"read50":4006,"shot20":5332,"shot":368675,"pdf20":800,"pdf":18582,"mem":726,"procs":18,"ver":"158.0.8127.88"}
+2 {"tool":"pw","start":864,"read50":4121,"shot20":4647,"shot":368675,"pdf20":664,"pdf":18582,"mem":727,"procs":18,"ver":"158.0.8127.88"}
+2 {"tool":"pp","start":826,"read50":8263,"shot20":5373,"shot":368675,"pdf20":1627,"pdf":152338,"mem":617,"procs":19,"ver":"Chrome/158.0.8127.88"}
+3 {"tool":"pp","start":882,"read50":8454,"shot20":5216,"shot":368675,"pdf20":1558,"pdf":152338,"mem":622,"procs":19,"ver":"Chrome/158.0.8127.88"}
+3 {"tool":"pw","start":930,"read50":4159,"shot20":4896,"shot":368675,"pdf20":782,"pdf":18582,"mem":726,"procs":18,"ver":"158.0.8127.88"}
+4 {"tool":"pw","start":866,"read50":3968,"shot20":4900,"shot":368675,"pdf20":696,"pdf":18582,"mem":727,"procs":18,"ver":"158.0.8127.88"}
+4 {"tool":"pp","start":846,"read50":8541,"shot20":4968,"shot":368675,"pdf20":1298,"pdf":152338,"mem":618,"procs":19,"ver":"Chrome/158.0.8127.88"}
+5 {"tool":"pp","start":829,"read50":7272,"shot20":4515,"shot":368675,"pdf20":1367,"pdf":152338,"mem":616,"procs":19,"ver":"Chrome/158.0.8127.88"}
+5 {"tool":"pw","start":789,"read50":3738,"shot20":4321,"shot":368675,"pdf20":618,"pdf":18582,"mem":725,"procs":18,"ver":"158.0.8127.88"}

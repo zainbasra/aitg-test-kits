@@ -1,0 +1,10 @@
+1 {"tool":"pp","evaluate50":2295,"pdf_tagged_true":[1253,152338],"pdf_tagged_false":[658,18582],"mem_one":591,"mem_many":677}
+1 {"tool":"pw","evaluate50":2375,"pdf_tagged_true":[1122,152338],"pdf_tagged_false":[631,18582],"mem_one":603,"mem_many":711}
+2 {"tool":"pw","evaluate50":2704,"pdf_tagged_true":[1140,152338],"pdf_tagged_false":[684,18582],"mem_one":605,"mem_many":713}
+2 {"tool":"pp","evaluate50":2295,"pdf_tagged_true":[1206,152338],"pdf_tagged_false":[766,18582],"mem_one":587,"mem_many":677}
+3 {"tool":"pp","evaluate50":2334,"pdf_tagged_true":[1327,152338],"pdf_tagged_false":[758,18582],"mem_one":589,"mem_many":675}
+3 {"tool":"pw","evaluate50":2460,"pdf_tagged_true":[1059,152338],"pdf_tagged_false":[566,18582],"mem_one":605,"mem_many":714}
+4 {"tool":"pw","evaluate50":2624,"pdf_tagged_true":[1208,152338],"pdf_tagged_false":[643,18582],"mem_one":604,"mem_many":714}
+4 {"tool":"pp","evaluate50":2443,"pdf_tagged_true":[1271,152338],"pdf_tagged_false":[749,18582],"mem_one":591,"mem_many":665}
+5 {"tool":"pp","evaluate50":2457,"pdf_tagged_true":[1332,152338],"pdf_tagged_false":[772,18582],"mem_one":592,"mem_many":679}
+5 {"tool":"pw","evaluate50":2672,"pdf_tagged_true":[1141,152338],"pdf_tagged_false":[642,18582],"mem_one":604,"mem_many":711}
