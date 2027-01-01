@@ -18,3 +18,8 @@ aria snapshot of a required field,no mark,no mark,[required],1.66
 old aria snapshot without [required],passes,passes,passes,no difference
 option with a label attribute,name US,name US,name United States,1.66
 path of a cookie added with url .../api/login,/api/,/api/,/api,1.66
+cookie with url .../api/login found for /api,not run,0,1,1.66
+locator.waitForFunction with a rejected promise,not run,passes,fails with the error,1.66
+link in an AI snapshot,not run,/docs/start,start,1.66
+snapshot with [required] after the field lost it,not run,fails,fails,works since 1.66
+two buttons with one hidden and locateOnlyVisible,not available,not available,1 found,1.66

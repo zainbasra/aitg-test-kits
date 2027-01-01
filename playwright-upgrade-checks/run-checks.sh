@@ -9,5 +9,6 @@ echo "== Page object with a class field"; npx playwright test class-field | grep
 echo "== Actions in an inert part"; npx playwright test inert | grep -E "✓|✘|ok |x "
 echo "== Values"; npx playwright test values | grep "@@"
 npx playwright test exact-body | grep "@@"
+echo "== More checks for 1.66"; npx playwright test new-in-166 visible | grep "@@"
 echo "== Sharded run without tests"; npx playwright test values --shard=1/2 --grep nothinghere > /dev/null 2>&1; echo "exit code $?"
 echo "== CSS import without the file"; npx playwright test css-missing > /dev/null 2>&1; echo "exit code $?"
