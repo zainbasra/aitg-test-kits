@@ -1,0 +1,222 @@
+[
+ {
+  "case": "00-correct",
+  "tool": "pytest strict",
+  "exit_code": 1
+ },
+ {
+  "case": "00-correct",
+  "tool": "unittest -W error",
+  "exit_code": 1
+ },
+ {
+  "case": "00-correct",
+  "tool": "ruff pytest",
+  "exit_code": 0
+ },
+ {
+  "case": "00-correct",
+  "tool": "ruff unittest",
+  "exit_code": 0
+ },
+ {
+  "case": "01-no-assert",
+  "tool": "pytest strict",
+  "exit_code": 0
+ },
+ {
+  "case": "01-no-assert",
+  "tool": "unittest -W error",
+  "exit_code": 0
+ },
+ {
+  "case": "01-no-assert",
+  "tool": "ruff pytest",
+  "exit_code": 1
+ },
+ {
+  "case": "01-no-assert",
+  "tool": "ruff unittest",
+  "exit_code": 1
+ },
+ {
+  "case": "02-wrong-check",
+  "tool": "pytest strict",
+  "exit_code": 2
+ },
+ {
+  "case": "02-wrong-check",
+  "tool": "unittest -W error",
+  "exit_code": 0
+ },
+ {
+  "case": "02-wrong-check",
+  "tool": "ruff pytest",
+  "exit_code": 1
+ },
+ {
+  "case": "02-wrong-check",
+  "tool": "ruff unittest",
+  "exit_code": 0
+ },
+ {
+  "case": "03-return",
+  "tool": "pytest strict",
+  "exit_code": 1
+ },
+ {
+  "case": "03-return",
+  "tool": "unittest -W error",
+  "exit_code": 1
+ },
+ {
+  "case": "03-return",
+  "tool": "ruff pytest",
+  "exit_code": 0
+ },
+ {
+  "case": "03-return",
+  "tool": "ruff unittest",
+  "exit_code": 0
+ },
+ {
+  "case": "04-same-name",
+  "tool": "pytest strict",
+  "exit_code": 0
+ },
+ {
+  "case": "04-same-name",
+  "tool": "unittest -W error",
+  "exit_code": 0
+ },
+ {
+  "case": "04-same-name",
+  "tool": "ruff pytest",
+  "exit_code": 1
+ },
+ {
+  "case": "04-same-name",
+  "tool": "ruff unittest",
+  "exit_code": 1
+ },
+ {
+  "case": "05-test-name",
+  "tool": "pytest strict",
+  "exit_code": 0
+ },
+ {
+  "case": "05-test-name",
+  "tool": "unittest -W error",
+  "exit_code": 0
+ },
+ {
+  "case": "05-test-name",
+  "tool": "ruff pytest",
+  "exit_code": 0
+ },
+ {
+  "case": "05-test-name",
+  "tool": "ruff unittest",
+  "exit_code": 0
+ },
+ {
+  "case": "06-file-name",
+  "tool": "pytest strict",
+  "exit_code": 5
+ },
+ {
+  "case": "06-file-name",
+  "tool": "unittest -W error",
+  "exit_code": 5
+ },
+ {
+  "case": "06-file-name",
+  "tool": "ruff pytest",
+  "exit_code": 0
+ },
+ {
+  "case": "06-file-name",
+  "tool": "ruff unittest",
+  "exit_code": 0
+ },
+ {
+  "case": "07-class",
+  "tool": "pytest strict",
+  "exit_code": 2
+ },
+ {
+  "case": "07-class",
+  "tool": "unittest -W error",
+  "exit_code": 0
+ },
+ {
+  "case": "07-class",
+  "tool": "ruff pytest",
+  "exit_code": 0
+ },
+ {
+  "case": "07-class",
+  "tool": "ruff unittest",
+  "exit_code": 0
+ },
+ {
+  "case": "08-async",
+  "tool": "pytest strict",
+  "exit_code": 1
+ },
+ {
+  "case": "08-async",
+  "tool": "unittest -W error",
+  "exit_code": 1
+ },
+ {
+  "case": "08-async",
+  "tool": "ruff pytest",
+  "exit_code": 0
+ },
+ {
+  "case": "08-async",
+  "tool": "ruff unittest",
+  "exit_code": 0
+ },
+ {
+  "case": "09-empty-data",
+  "tool": "pytest strict",
+  "exit_code": 2
+ },
+ {
+  "case": "09-empty-data",
+  "tool": "unittest -W error",
+  "exit_code": 0
+ },
+ {
+  "case": "09-empty-data",
+  "tool": "ruff pytest",
+  "exit_code": 0
+ },
+ {
+  "case": "09-empty-data",
+  "tool": "ruff unittest",
+  "exit_code": 0
+ },
+ {
+  "case": "10-broad-error",
+  "tool": "pytest strict",
+  "exit_code": 0
+ },
+ {
+  "case": "10-broad-error",
+  "tool": "unittest -W error",
+  "exit_code": 0
+ },
+ {
+  "case": "10-broad-error",
+  "tool": "ruff pytest",
+  "exit_code": 1
+ },
+ {
+  "case": "10-broad-error",
+  "tool": "ruff unittest",
+  "exit_code": 1
+ }
+]

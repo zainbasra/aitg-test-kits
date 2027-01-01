@@ -1,0 +1,167 @@
+[
+ {
+  "case": "00-correct",
+  "tool": "pytest",
+  "exit_code": 1
+ },
+ {
+  "case": "00-correct",
+  "tool": "unittest",
+  "exit_code": 1
+ },
+ {
+  "case": "00-correct",
+  "tool": "unittest files with pytest",
+  "exit_code": 1
+ },
+ {
+  "case": "01-no-assert",
+  "tool": "pytest",
+  "exit_code": 0
+ },
+ {
+  "case": "01-no-assert",
+  "tool": "unittest",
+  "exit_code": 0
+ },
+ {
+  "case": "01-no-assert",
+  "tool": "unittest files with pytest",
+  "exit_code": 0
+ },
+ {
+  "case": "02-wrong-check",
+  "tool": "pytest",
+  "exit_code": 0
+ },
+ {
+  "case": "02-wrong-check",
+  "tool": "unittest",
+  "exit_code": 0
+ },
+ {
+  "case": "02-wrong-check",
+  "tool": "unittest files with pytest",
+  "exit_code": 0
+ },
+ {
+  "case": "03-return",
+  "tool": "pytest",
+  "exit_code": 0
+ },
+ {
+  "case": "03-return",
+  "tool": "unittest",
+  "exit_code": 0
+ },
+ {
+  "case": "03-return",
+  "tool": "unittest files with pytest",
+  "exit_code": 0
+ },
+ {
+  "case": "04-same-name",
+  "tool": "pytest",
+  "exit_code": 0
+ },
+ {
+  "case": "04-same-name",
+  "tool": "unittest",
+  "exit_code": 0
+ },
+ {
+  "case": "04-same-name",
+  "tool": "unittest files with pytest",
+  "exit_code": 0
+ },
+ {
+  "case": "05-test-name",
+  "tool": "pytest",
+  "exit_code": 0
+ },
+ {
+  "case": "05-test-name",
+  "tool": "unittest",
+  "exit_code": 0
+ },
+ {
+  "case": "05-test-name",
+  "tool": "unittest files with pytest",
+  "exit_code": 0
+ },
+ {
+  "case": "06-file-name",
+  "tool": "pytest",
+  "exit_code": 5
+ },
+ {
+  "case": "06-file-name",
+  "tool": "unittest",
+  "exit_code": 5
+ },
+ {
+  "case": "06-file-name",
+  "tool": "unittest files with pytest",
+  "exit_code": 5
+ },
+ {
+  "case": "07-class",
+  "tool": "pytest",
+  "exit_code": 0
+ },
+ {
+  "case": "07-class",
+  "tool": "unittest",
+  "exit_code": 0
+ },
+ {
+  "case": "07-class",
+  "tool": "unittest files with pytest",
+  "exit_code": 1
+ },
+ {
+  "case": "08-async",
+  "tool": "pytest",
+  "exit_code": 1
+ },
+ {
+  "case": "08-async",
+  "tool": "unittest",
+  "exit_code": 0
+ },
+ {
+  "case": "08-async",
+  "tool": "unittest files with pytest",
+  "exit_code": 0
+ },
+ {
+  "case": "09-empty-data",
+  "tool": "pytest",
+  "exit_code": 0
+ },
+ {
+  "case": "09-empty-data",
+  "tool": "unittest",
+  "exit_code": 0
+ },
+ {
+  "case": "09-empty-data",
+  "tool": "unittest files with pytest",
+  "exit_code": 0
+ },
+ {
+  "case": "10-broad-error",
+  "tool": "pytest",
+  "exit_code": 0
+ },
+ {
+  "case": "10-broad-error",
+  "tool": "unittest",
+  "exit_code": 0
+ },
+ {
+  "case": "10-broad-error",
+  "tool": "unittest files with pytest",
+  "exit_code": 0
+ }
+]
